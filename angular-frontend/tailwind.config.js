@@ -13,8 +13,10 @@ module.exports = {
       fontFamily: {
         sans: ['Poppins', 'sans-serif', ''],
         inria: ['"Inria Serif"', 'serif'], // Fuente predeterminada
+        inriaSans: ['"Inria Sans"', 'sans'],
       },
     },
   },
   plugins: [],
 }
+
