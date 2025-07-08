@@ -1,5 +1,171 @@
-<p>landing works!</p>
+<!--Header-->
+<header class="relative w-full h-[75vh] md:h-[950px] overflow-hidden">
+  <video autoplay muted loop class ="w-full h-full object-cover">
+  <source src="/assets/img/Fraymelitonvideo.mp4" type="video/mp4" />
+</video>
+  <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+    <h1 class="text-white text-4xl md:text-6xl font-inria font-bold text-center">SEVILLA, SABOR Y ELEGANCIA</h1>
+  </div>
+</header>
 
-<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+<!-- Sección 1-->
+<section class="bg-[#fdfaf5] py-16">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 px-6">
+    <div class="w-full md:w-1/2 transition duration-700 hover:-translate-x-10">
+      <img src="/assets/img/landing1.png" alt="Fray Melitón" class="shadow-md w-full" />
+    </div>
+    <div class="w-full md:w-1/2 space-y-6">
+      <h2 class="text-3xl font-bold font-inria text-[#0B4234] mb-4">DESCUBRE UNA EXPERIENCIA ÚNICA EN EL CORAZÓN DE SEVILLA</h2>
+      <p class="text-[#0B4234] text-xl">En Fray Melitón, la tradición se encuentra con la  innovación para ofrecerte platos cuidadosamente elaborados con los  mejores ingredientes. Con un ambiente elegante y acogedor, te invitamos a disfrutar de un viaje culinario que deleitará todos tus sentidos. Ya  sea para un almuerzo entre amigos, una cena romántica o una celebración  especial, estamos aquí para hacer de cada visita un momento inolvidable.</p>
+    </div>
+  </div>
+</section>
 
-<p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum dolore nisi debitis mollitia accusantium sequi voluptatum culpa reprehenderit officia corporis delectus itaque eveniet voluptatibus eum rem aliquam dignissimos, soluta in.</p>
+<!-- Sección 2 -->
+<section class="bg-white py-16">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row-reverse items-center gap-12 px-6">
+    
+    <!-- Imagen -->
+    <div class="w-full md:w-1/2">
+      <img src="/assets/img/landing2.png" alt="Interior restaurante" class="shadow-md w-full transition duration-700 hover:translate-x-10" />
+    </div>
+
+    <!-- Texto con iconos -->
+    <div class="w-full md:w-1/2 space-y-6">
+      <div class="flex items-start space-x-3 transition duration-700 hover:-translate-x-10">
+         <img src="/assets/img/icons/iconcheck.svg" alt="Experiencia" class="w-6 h-6" />
+        <div>
+          <h3 class="font-bold text-[#0B4234] text-xl">EXPERIENCIA</h3>
+          <p class="text-gray-700 text-xl">Cada detalle está diseñado para ofrecer una experiencia memorable. Desde el primer bocado hasta el último sorbo.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start space-x-3 transition duration-700 hover:-translate-x-10">
+        <img src="/assets/img/icons/iconsilverware.svg" alt="Compromiso" class="w-6 h-6" />
+        <div>
+          <h3 class="font-bold text-[#0B4234] text-xl">COMPROMISO</h3>
+          <p class="text-gray-700 text-xl">Detrás de cada plato que servimos, hay un equipo apasionado por la gastronomía. Liderado por chefs con amplia experiencia y dedicación.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start space-x-3 transition duration-700 hover:-translate-x-10">
+        <img src="/assets/img/icons/iconok.svg" alt="Calidad" class="w-6 h-6" />
+        <div>
+          <h3 class="font-bold text-[#0B4234] text-xl">CALIDAD</h3>
+          <p class="text-gray-700 text-xl">Creemos que la calidad empieza desde el origen. Seleccionamos cuidadosamente cada ingrediente.</p>
+        </div>
+      </div>
+
+      <div class="flex items-start space-x-3 transition duration-700 hover:-translate-x-10">
+        <img src="/assets/img/icons/iconserve.svg" alt="Tradición" class="w-6 h-6" />
+        <div>
+          <h3 class="font-bold text-[#0B4234] text-xl">TRADICIÓN</h3>
+          <p class="text-gray-700 text-xl">Respetamos las raíces de la gastronomía, pero también creemos en la importancia de la innovación.</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- Imagen -->
+<section class="w-full">
+  <img src="/assets/img/landing3.png" alt="Separador" class="w-full h-auto object-cover" />
+</section>
+
+
+<!-- Carta -->
+<section class="bg-[#fdfaf5] py-16 px-4 mt-12">
+  <div class="max-w-6xl mx-auto">
+    <!-- Columnas -->
+    <div class="grid md:grid-cols-2 gap-12">
+      <!-- Columna izquierda -->
+      <div class="flex flex-col gap-6">
+        <!-- Item 1: Título-->
+        <div class="flex flex-col gap-2 min-h-[100px]">
+          <h2 class="text-4xl font-inria text-[#0B4234] font-bold uppercase">Nuestra carta</h2>
+        </div>
+
+        <!-- Item 2 -->
+        <a href="/menu#" class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_52_menu-01.png" class="h-10 w-auto" alt="Embutidos y salazones" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">Embutidos y salazones</h3>
+          </div>
+          <p class="text-gray-700">Sabores tradicionales curados con maestría, desde la tierra y el mar.</p>
+        </a>
+
+        <!-- Item 3 -->
+        <a href="/menu#" class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_53_menu-02.png" class="h-10 w-auto" alt="Aperitivos" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">Aperitivos</h3>
+          </div>
+          <p class="text-gray-700">Pequeños bocados para empezar una gran experiencia.</p>
+        </a>
+
+        <!-- Item 4 -->
+        <a href="/menu#" class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_54_menu-03.png" class="h-10 w-auto" alt="De la huerta y la granja" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">De la huerta y la granja</h3>
+          </div>
+          <p class="text-gray-700">Ingredientes frescos y naturales, de la tierra y la granja a tu plato.</p>
+        </a>
+      </div>
+
+      <!-- Columna derecha -->
+      <div class="flex flex-col gap-6">
+        <!-- Item 5 -->
+        <a href="/menu#" class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_51_menu-04.png" class="h-10 w-auto" alt="Pescados y mariscos" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">Pescados y mariscos</h3>
+          </div>
+          <p class="text-gray-700">Frescura y delicadeza del mar directo a tu mesa.</p>
+        </a>
+
+        <!-- Item 6 -->
+        <a href="/menu#" class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_55_menu-05.png" class="h-10 w-auto" alt="Carnes y guisos" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">Carnes y guisos</h3>
+          </div>
+          <p class="text-gray-700">Selección de cortes cuidadosamente preparados, llenos de sabor.</p>
+        </a>
+
+        <!-- Item 7 -->
+        <a href="/menu#"class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_51_menu-04.png" class="h-10 w-auto" alt="Guarniciones" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">Guarniciones</h3>
+          </div>
+          <p class="text-gray-700">El acompañamiento perfecto para resaltar cada plato.</p>
+        </a>
+
+        <!-- Item 8 -->
+        <a href="/menu#" class="flex flex-col gap-2 min-h-[100px] hover:scale-110">
+          <div class="flex items-center gap-4">
+            <img src="/assets/img/imgi_56_menu-06.png" class="h-10 w-auto" alt="Postres" />
+            <h3 class="font-bold uppercase text-[#0B4234] text-xl">Postres</h3>
+          </div>
+          <p class="text-gray-700">El dulce final perfecto para una comida inolvidable.</p>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-carousel></app-carousel>
+
+<!--Botones flotantes -->
+<div class="fixed bottom-6 left-6 flex flex-col gap-4 z-50">
+  <button class="p-0 m-0 border-none bg-transparent">
+    <img src="/assets/img/cookies.png" alt="Cookies" class="w-12 h-12" />
+  </button>
+
+  <button class="p-0 m-0 border-none bg-transparent">
+    <img src="/assets/img/reserva.png" alt="Reserva" class="w-16 h-16" />
+  </button>
+</div>
