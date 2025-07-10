@@ -1,14 +1,25 @@
 import { Routes } from '@angular/router';
 import { LandingComponent } from './modules/landing/landing.component';
+import { BlogComponent } from './modules/blog/blogmain/blog.component';
+import { Blog1Component } from './modules/blog/bloglist/blog1/blog1.component';
+import { Blog2Component } from './modules/blog/bloglist/blog2/blog2.component';
+import { Blog3Component } from './modules/blog/bloglist/blog3/blog3.component';
+import { Blog4Component } from './modules/blog/bloglist/blog4/blog4.component';
 import { FaqComponent} from './modules/faq/faq.component';
-// Importamos LoginComponent
 import { LoginComponent } from './modules/authentication/login/login.component';
-// Importamos RegisterComponent
 import { RegisterComponent } from './modules/authentication/register/register.component';
 
+
 export const routes: Routes = [
+    {path: "", component: LandingComponent},
+    {path: "blog", component: BlogComponent},
+    {path: "blog/blog1", component: Blog1Component},
+    {path: "blog/blog2", component: Blog2Component},
+    {path: "blog/blog3", component: Blog3Component},
+    {path: "blog/blog4", component: Blog4Component},
     {path: "", component: LandingComponent},
     {path: "login", component: LoginComponent}, // Nueva ruta para el login
     {path: "register", component: RegisterComponent}, // Nueva ruta para el registro
     {path: "faq", component: FaqComponent}
-];
+  
+  ];
