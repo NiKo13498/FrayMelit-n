@@ -1,5 +1,7 @@
-import { Routes } from '@angular/router';
 
+import { Routes } from '@angular/router'; // Importa el tipo Routes para definir las rutas de la aplicación
+import { LandingComponent } from './modules/landing/landing.component'; // Importa el componente de la página principal (landing)
+import { AdminRoleComponent } from './modules/users/admin-role/admin-role.component'; // Importa el componente del panel de administración
 import { BookingComponent } from './modules/booking/booking.component';
 import { LandingComponent } from './modules/landing/landing.component';
 import { BlogComponent } from './modules/blog/blogmain/blog.component';
@@ -12,7 +14,9 @@ import { LoginComponent } from './modules/authentication/login/login.component';
 import { RegisterComponent } from './modules/authentication/register/register.component';
 import { UserRoleComponent } from './modules/users/user-role/user-role.component';
 import { KnowUsComponent }   from './modules/know-us/know-us.component';
-import { DataFieldComponent } from './modules/data-field/data-field.component'
+import { DataFieldComponent } from './modules/data-field/data-field.component';
+
+
 
 
 export const routes: Routes = [
@@ -31,4 +35,6 @@ export const routes: Routes = [
     {path: "faq", component: FaqComponent},
     {path: "user-role", component: UserRoleComponent},
     {path: "know-us", component: KnowUsComponent},
+    {path: "admin", component: AdminRoleComponent } // Ruta "/admin" que carga el panel de administración
+
 ];
