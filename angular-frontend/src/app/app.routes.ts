@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+
+import { BookingComponent } from './modules/booking/booking.component';
 import { LandingComponent } from './modules/landing/landing.component';
 import { BlogComponent } from './modules/blog/blogmain/blog.component';
 import { Blog1Component } from './modules/blog/bloglist/blog1/blog1.component';
@@ -10,9 +12,13 @@ import { LoginComponent } from './modules/authentication/login/login.component';
 import { RegisterComponent } from './modules/authentication/register/register.component';
 import { UserRoleComponent } from './modules/users/user-role/user-role.component';
 import { KnowUsComponent }   from './modules/know-us/know-us.component';
+import { DataFieldComponent } from './modules/data-field/data-field.component'
 
 
 export const routes: Routes = [
+    {path: "", component: LandingComponent},
+    {path: "booking", component: BookingComponent},
+    {path: "data-field", component: DataFieldComponent},
     {path: "", component: LandingComponent },
     {path: "blog", component: BlogComponent},
     {path: "blog/blog1", component: Blog1Component},

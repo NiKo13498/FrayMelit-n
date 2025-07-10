@@ -1,0 +1,10 @@
+/* Elimina los iconos por defecto en Chrome/Safari */
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  display: none;
+}
+
+select:valid {
+  color: black;
+}

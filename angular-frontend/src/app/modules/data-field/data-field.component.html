@@ -1,0 +1,53 @@
+<link href="https://fonts.googleapis.com/css2?family=Inria+Sans&family=Inria+Serif&display=swap" rel="stylesheet">
+
+<style>
+  .font-inria {
+    font-family: 'Inria Serif', serif;
+  }
+
+  .font-inria-sans {
+    font-family: 'Inria Sans', sans-serif;
+  }
+</style>
+
+<div class="relative flex justify-center px-4 py-40 pt-60 bg-[#FFFFFF] max-w-full">
+
+  <div 
+    class="absolute inset-0 bg-cover bg-center opacity-50 pointer-events-none" 
+    style="background-image: url('assets/img/booking.jpg');">
+  </div>
+
+  <div class="relative bg-white shadow-lg rounded-lg p-6 w-full max-w-md text-center z-20">
+    <h2 class="text-2xl font-inria font-semibold mb-6">Completa tu reserva</h2>
+    <form id="reservaForm" class="space-y-4">
+
+      <!-- Nombre -->
+      <div class="relative">
+        <img src="assets/img/persona.png" alt="Icono teléfono"
+             class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none" />
+         <input type="text" name="nombre" placeholder="Nombre completo" required
+               class="w-full border font-inria-sans border-gray-300 rounded px-10 py-2" />
+      </div>
+
+      <!-- Teléfono -->
+      <div class="relative">
+        <img src="assets/img/phone.png" alt="Icono teléfono"
+             class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none" />
+        <input type="tel" name="telefono" placeholder="Teléfono" pattern="[0-9]*" required
+               class="w-full border font-inria-sans border-gray-300 rounded px-10 py-2" />
+      </div>
+
+      <!-- Email -->
+      <div class="relative">
+        <img src="assets/img/email.png" alt="Icono email"
+             class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none" />
+        <input type="email" name="email" placeholder="Email" required
+               class="w-full border font-inria-sans border-gray-300 rounded px-10 py-2" />
+      </div>
+
+      <button type="submit" class="w-full font-inria-sans text-lg bg-[#004234] hover:bg-[#3b7e6e] text-white px-4 py-2 rounded">
+        Reservar tu mesa
+      </button>
+    </form>
+  </div>
+</div>
