@@ -8,11 +8,12 @@ import { Blog4Component } from './modules/blog/bloglist/blog4/blog4.component';
 import { FaqComponent} from './modules/faq/faq.component';
 import { LoginComponent } from './modules/authentication/login/login.component';
 import { RegisterComponent } from './modules/authentication/register/register.component';
+import { UserRoleComponent } from './modules/users/user-role/user-role.component';
 
 
 export const routes: Routes = [
-    {path: "", component: LandingComponent},
-    {path: "blog", component: BlogComponent},
+    {path: "", component: LandingComponent },
+  {path: "blog", component: BlogComponent},
     {path: "blog/blog1", component: Blog1Component},
     {path: "blog/blog2", component: Blog2Component},
     {path: "blog/blog3", component: Blog3Component},
@@ -20,6 +21,6 @@ export const routes: Routes = [
     {path: "", component: LandingComponent},
     {path: "login", component: LoginComponent}, // Nueva ruta para el login
     {path: "register", component: RegisterComponent}, // Nueva ruta para el registro
-    {path: "faq", component: FaqComponent}
-  
-  ];
+    {path: "faq", component: FaqComponent},
+    {path: "user-role", component: UserRoleComponent }
+];
