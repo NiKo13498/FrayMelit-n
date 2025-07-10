@@ -15,12 +15,16 @@ import { RegisterComponent } from './modules/authentication/register/register.co
 import { UserRoleComponent } from './modules/users/user-role/user-role.component';
 import { KnowUsComponent }   from './modules/know-us/know-us.component';
 import { DataFieldComponent } from './modules/data-field/data-field.component';
+import { GalleryComponent } from './modules/gallery/gallery.component';
+
 
 
 
 
 export const routes: Routes = [
     {path: "", component: LandingComponent},
+    { path: 'gallery',   component: GalleryComponent },
+    { path: '**',        redirectTo: '' },                 // wildcard a landing
     {path: "booking", component: BookingComponent},
     {path: "data-field", component: DataFieldComponent},
     {path: "", component: LandingComponent },
@@ -36,5 +40,7 @@ export const routes: Routes = [
     {path: "user-role", component: UserRoleComponent},
     {path: "know-us", component: KnowUsComponent},
     {path: "admin", component: AdminRoleComponent } // Ruta "/admin" que carga el panel de administración
+   
+    
 
 ];
