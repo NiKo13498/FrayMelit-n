@@ -1,1 +1,59 @@
-<p>login works!</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            background-image: url('/assets/img/authentication/auth.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center font-sans text-gray-800">
+ 
+    <div class="bg-white bg-opacity-90 p-10 rounded-lg shadow-xl text-center w-full max-w-md box-border mt-20">
+        <h2 class="text-3xl font-bold font-inria uppercase mb-8 text-black">Inicio de Sesión</h2>
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="font-bold font-inria mb-5 text-left">
+                <label for="email" class="block text-gray-700 text-sm font-bold mb-2">Email:</label>
+                <input type="text" id="email" name="email" formControlName="email" required
+                       class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500">
+                <div *ngIf="email?.invalid && email?.touched" class="text-red-500 text-xs mt-1">
+                    <span *ngIf="email?.errors?.['required']">Email Obligatorio.</span>
+                    <span *ngIf="email?.errors?.['email']">Por favor, introduce un email válido.</span>
+                </div>
+            </div>
+            <div class="font-bold font-inria mb-6 text-left">
+                <label for="password" class="block text-gray-700 text-sm font-bold mb-2">Contraseña:</label>
+                <input type="password" id="password" name="password" formControlName="password" required
+                       class="shadow appearance-none border rounded w-full py-3 px-4 text-gray-700 mb-3 leading-tight focus:outline-none focus:shadow-outline focus:border-blue-500">
+                <div *ngIf="password?.invalid && password?.touched" class="text-red-500 text-xs mt-1">
+                    La contraseña es requerida.
+                </div>
+            </div>
+
+            <div *ngIf="errorMessage" class="text-red-600 text-sm mb-4">
+                {{ errorMessage }}
+            </div>
+
+            <div class="mt-6 text-sm text-left">
+                <a href="#" class="underline font-bold font-inria text-black hover:text-blue-800 mr-4">¿Olvidaste tu contraseña?</a>
+            </div>
+            <br>
+            <button type="submit" [disabled]="isLoading"
+                    class="font-bold bg-[#004234] hover:bg-[#3b7e6e] font-inriaSans text-white py-3 px-6 rounded focus:outline-none focus:shadow-outline transition duration-300 ease-in-out w-full">
+                <span *ngIf="!isLoading">Entrar</span>
+                <span *ngIf="isLoading">Cargando...</span>
+            </button>
+        </form>
+        <div class="mt-6 text-sm text-left">
+            <a href="/register" class="underline font-bold font-inria text-black hover:text-blue-800">¿Todavía no tienes cuenta?. Crea una</a>
+        </div>
+    </div>
+
+</body>
+</html>
