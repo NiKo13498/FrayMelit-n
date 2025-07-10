@@ -4,6 +4,8 @@ import { LandingComponent } from './modules/landing/landing.component'; // Impor
 import { AdminRoleComponent } from './modules/users/admin-role/admin-role.component'; // Importa el componente del panel de administración
 import { BookingComponent } from './modules/booking/booking.component';
 import { LandingComponent } from './modules/landing/landing.component';
+import { MenuComponent } from './modules/menu/menu.component';
+
 import { BlogComponent } from './modules/blog/blogmain/blog.component';
 import { Blog1Component } from './modules/blog/bloglist/blog1/blog1.component';
 import { Blog2Component } from './modules/blog/bloglist/blog2/blog2.component';
@@ -19,10 +21,9 @@ import { GalleryComponent } from './modules/gallery/gallery.component';
 
 
 
-
-
 export const routes: Routes = [
     {path: "", component: LandingComponent},
+    {path: "menu", component: MenuComponent}
     { path: 'gallery',   component: GalleryComponent },
     { path: '**',        redirectTo: '' },                 // wildcard a landing
     {path: "booking", component: BookingComponent},
@@ -42,5 +43,4 @@ export const routes: Routes = [
     {path: "admin", component: AdminRoleComponent } // Ruta "/admin" que carga el panel de administración
    
     
-
 ];
