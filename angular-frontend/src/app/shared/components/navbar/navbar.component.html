@@ -1,48 +1,87 @@
-<nav class="bg-[#004234] border-gray-200 fixed w-full z-10">
-  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
-    <a href="/landing" class="flex items-center space-x-3 rtl:space-x-reverse">
-        <img src="/assets/img/frayLogo.jpg" class="h-16" alt="Fray Meliton Logo" />
+<nav class="bg-[#004234] border-gray-200 fixed w-full z-50">
+  <div class="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-2 md:p-4">
+    <a routerLink="/" class="flex items-center space-x-3 rtl:space-x-reverse">
+      <img src="/assets/img/frayLogo.jpg" class="h-10 md:h-16" alt="Fray Meliton Logo" />
     </a>
-    <button data-collapse-toggle="navbar-default" type="button" class="inline-flex items-center p-2 w-10 h-10 justify-center text-sm text-gray-500 rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200" aria-controls="navbar-default" aria-expanded="false">
-        <span class="sr-only">Open main menu</span>
-        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
-            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
-        </svg>
+
+    <!-- Botón hamburguesa -->
+    <button 
+      (click)="toggleMobileMenu()" 
+      data-collapse-toggle="navbar-default" 
+      type="button" 
+      class="inline-flex items-center p-1 w-8 h-8 md:w-10 md:h-10 justify-center text-sm text-white rounded-lg md:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200" 
+      aria-controls="navbar-default" 
+      [attr.aria-expanded]="isMobileMenuOpen"
+    >
+      <span class="sr-only">Open main menu</span>
+      <svg class="w-5 h-5 text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 17 14">
+        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M1 1h15M1 7h15M1 13h15"/>
+      </svg>
     </button>
-    <div class="hidden w-full md:block md:w-auto" id="navbar-default">
+
+    <!-- Menú principal -->
+    <div 
+      id="navbar-default" 
+      [class.hidden]="!isMobileMenuOpen" 
+      class="w-full md:block md:w-auto"
+    >
       <ul class="font-bold font-inria uppercase flex flex-col p-4 md:p-0 mt-4 border border-gray-100 rounded-lg bg-[#004234] md:flex-row md:justify-center md:items-center md:space-x-8 rtl:space-x-reverse md:mt-0 md:border-0 md:bg-[#004234]">
         <li>
-          <a href="#" class="block py-2 px-3 text-white bg-gray-50 rounded-sm md:bg-transparent md:text-[#e3d9c3] md:p-0" aria-current="page">Inicio</a>
+          <a routerLink="/" class="block py-2 px-3 rounded-sm text-[#e3d9c3] p-0" aria-current="page">Inicio</a>
         </li>
         <li>
-          <a href="/menu" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Carta</a>
+          <a routerLink="/menu" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Carta</a>
         </li>
         <li>
-          <a href="/gallery" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Galería</a>
+          <a routerLink="/gallery" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Galería</a>
         </li>
         <li>
-          <a href="/booking" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Reservar</a>
+          <a routerLink="/booking" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Reservar</a>
         </li>
         <li>
-          <a href="/know-us" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Conócenos</a>
+          <a routerLink="/know-us" class="block py-2 px-3 text-white rounded-sm hover:bg-gray-100 md:hover:bg-transparent md:border-0 md:hover:scale-110 md:p-0">Conócenos</a>
         </li>
 
         <!-- Contenedor del icono y menú -->
-<div class="relative">
-  <!-- Botón del icono -->
-  <button (click)="toggleUserMenu()" class="flex items-center justify-center w-10 h-10 rounded-full text-white hover:scale-110 focus:outline-none">
-    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A11.955 11.955 0 0112 15c2.5 0 4.847.76 6.879 2.06M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-    </svg>
-  </button>
+        <div class="relative user-menu-container">
+          <!-- Botón del icono -->
+          <!-- $event.stopPropagation() para que no se cierre el menú al clickar el botón -->
+          <button 
+            (click)="toggleUserMenu(); $event.stopPropagation();" 
+            class="flex items-center justify-center w-8 h-8 md:w-10 md:h-10 rounded-full text-white hover:scale-110 focus:outline-none user-menu-toggle"
+          >
+            <svg class="w-5 h-5 md:w-6 md:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A11.955 11.955 0 0112 15c2.5 0 4.847.76 6.879 2.06M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
 
-  <!-- Menú desplegable -->
-  <div *ngIf="isUserMenuOpen" class="absolute right-0 mt-2 w-40 bg-white shadow-lg z-50">
-    <a routerLink="/login" class="block px-4 py-2 text-gray-800 hover:bg-[#004234] hover:border hover:border-white hover:text-white cursor-pointer">Iniciar sesión</a>
-    <a routerLink="/register" class="block px-4 py-2 text-gray-800 hover:bg-[#004234] hover:border hover:border-white hover:text-white cursor-pointer">Registrarse</a>
-  </div>
-</div>
+          <!-- Menú desplegable -->
+          <div *ngIf="isUserMenuOpen" class="absolute right-0 mt-2 w-40 bg-white shadow-lg z-50 rounded">
+            <a 
+              routerLink="/login" 
+              class="block px-4 py-2 text-gray-800 
+                     hover:bg-[#004234] focus:bg-[#004234] active:bg-[#004234] 
+                     hover:border hover:border-white focus:border focus:border-white active:border active:border-white 
+                     hover:text-white focus:text-white active:text-white 
+                     cursor-pointer transition-colors duration-200"
+            >
+              Iniciar sesión
+            </a>
+            <a 
+              routerLink="/register" 
+              class="block px-4 py-2 text-gray-800 
+                     hover:bg-[#004234] focus:bg-[#004234] active:bg-[#004234] 
+                     hover:border hover:border-white focus:border focus:border-white active:border active:border-white 
+                     hover:text-white focus:text-white active:text-white 
+                     cursor-pointer transition-colors duration-200"
+            >
+              Registrarse
+            </a>
+          </div>
+        </div>
       </ul>
     </div>
   </div>
 </nav>
+
+
