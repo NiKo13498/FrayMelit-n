@@ -19,6 +19,7 @@ import { LegalComponent } from './modules/legal/legal.component';
 import { PrivacyPolicyComponent } from './modules/privacy-policy/privacy-policy.component';
 import { CookiesPolicyComponent } from './modules/cookies-policy/cookies-policy.component';
 import { MenuComponent } from './modules/menu/menu.component';
+import { NotfoundComponent } from './modules/notfound/notfound.component';
 
 
 
@@ -41,5 +42,6 @@ export const routes: Routes = [
     {path: "faq", component: FaqComponent},
     {path: "user-role", component: UserRoleComponent},
     {path: "know-us", component: KnowUsComponent},
-    {path: "admin", component: AdminRoleComponent } // Ruta "/admin" que carga el panel de administración
+    {path: "admin", component: AdminRoleComponent }, // Ruta "/admin" que carga el panel de administración
+    {path: "**", component: NotfoundComponent}
 ];
