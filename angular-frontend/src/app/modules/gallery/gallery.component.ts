@@ -20,7 +20,7 @@ interface GalleryImage {
     FooterComponent
   ],
   templateUrl: './gallery.component.html',
-  styleUrls: ['./gallery.component.css']
+  styleUrls: []
 })
 export class GalleryComponent implements OnInit {
   categories: GalleryImage['category'][] = ['Interior', 'Terraza', 'Platos', 'Postres'];

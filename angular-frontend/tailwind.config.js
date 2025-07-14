@@ -11,12 +11,20 @@ module.exports = {
         accent: '#F59E0B',     // Amarillo acento
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif', ''],
-        inria: ['"Inria Serif"', 'serif'], // Fuente predeterminada
-        inriaSans: ['"Inria Sans"', 'sans'],
+        sans: ['Poppins', 'sans-serif'],
+        inria: ['"Inria Serif"', 'serif'],    // Fuente título
+        inriaSans: ['"Inria Sans"', 'sans'],  // Fuente resto
+      },
+      keyframes: {
+        scaleIn: {
+          '0%':   { transform: 'scale(0.8)', opacity: '0' },
+          '100%': { transform: 'scale(1)',   opacity: '1' },
+        },
+      },
+      animation: {
+        'scale-in': 'scaleIn 0.6s ease-out forwards',
       },
     },
   },
   plugins: [],
 }
-

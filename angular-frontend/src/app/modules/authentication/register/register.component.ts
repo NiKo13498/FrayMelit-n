@@ -27,7 +27,7 @@ function passwordMatchValidator(control: AbstractControl): { [key: string]: bool
     RouterLink // Enlace a /login
   ],
   templateUrl: './register.component.html',
-  styleUrls: ['./register.component.css']
+  styleUrls: []
 })
 export class RegisterComponent implements OnInit {
 
@@ -61,7 +61,6 @@ export class RegisterComponent implements OnInit {
       this.isLoading = true;
       const { name, email, phone, password } = this.registerForm.value; // No se envia confirmPassword al backend
 
-      console.log('Intentando registrar usuario:', { name, email, phone, password });
 
       // --- Testing ---
       // Aquí usariamos AuthService.register(name, email, phone, password).subscribe(...)
@@ -69,10 +68,8 @@ export class RegisterComponent implements OnInit {
         this.isLoading = false;
         // Simular éxito o fallo del registro
         if (email.includes('@')) { 
-          console.log('Simulación: Registro exitoso!');
           this.router.navigate(['/login']); // Redirigir al login después del registro
         } else {
-          console.log('Simulación: Fallo en el registro.');// Simulación de fallo
           this.errorMessage = 'El registro falló. Inténtalo de nuevo.';
         }
       }, 2000);
@@ -80,7 +77,6 @@ export class RegisterComponent implements OnInit {
     } else {
       this.registerForm.markAllAsTouched(); // Marcar todos los campos para mostrar errores
       this.errorMessage = 'Por favor, corrige los errores en el formulario.';
-      console.log('Formulario de registro inválido.');
     }
   }
 

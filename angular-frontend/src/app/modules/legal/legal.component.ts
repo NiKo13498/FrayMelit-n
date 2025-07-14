@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-legal',
   imports: [],
   templateUrl: './legal.component.html',
-  styleUrl: './legal.component.css'
+  styleUrls: []
 })
 export class LegalComponent {
 

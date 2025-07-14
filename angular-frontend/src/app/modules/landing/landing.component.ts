@@ -8,7 +8,7 @@ import { CarouselTextComponent } from './components/carousel-text/carousel-text.
   standalone: true,
   imports: [CommonModule,CarouselComponent, CarouselTextComponent],
   templateUrl: './landing.component.html',
-  styleUrls: ['./landing.component.css']
+  styleUrls: []
 })
 export class LandingComponent {}
 

@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-know-us',
   imports: [],
   templateUrl: './know-us.component.html',
-  styleUrl: './know-us.component.css'
+  styleUrls: []
 })
 export class KnowUsComponent {
 

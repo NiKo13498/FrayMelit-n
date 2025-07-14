@@ -4,7 +4,7 @@ import { Component, OnInit } from '@angular/core';
   selector: 'app-carousel-text',
   standalone: true,
   templateUrl: './carousel-text.component.html',
-  styleUrls: ['./carousel-text.component.css']
+  styleUrls: []
 })
 
 export class CarouselTextComponent implements OnInit {

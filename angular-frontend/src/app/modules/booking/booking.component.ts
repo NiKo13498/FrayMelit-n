@@ -26,8 +26,6 @@ reservar(personas: string, fecha: string, hora: string) {
     alert('Por favor completa todos los campos de la reserva');
     return;
   }
-  console.log('Reserva:', { personas, fecha, hora });
-  // Aquí haz lo que necesites, por ejemplo enviar a un backend
 }
 
 enviarFormulario(nombre: string, apellidos: string, telefono: string, email: string, mensaje: string) {
@@ -35,8 +33,6 @@ enviarFormulario(nombre: string, apellidos: string, telefono: string, email: str
     alert('Por favor completa todos los campos del formulario de contacto');
     return;
   }
-  console.log('Contacto:', { nombre, apellidos, telefono, email, mensaje });
-  // Aquí haz lo que necesites con esos datos
 }
 
 }

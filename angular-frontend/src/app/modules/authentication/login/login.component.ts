@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
     ReactiveFormsModule, 
   ],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: []
 })
 export class LoginComponent implements OnInit {
 
@@ -42,14 +42,13 @@ export class LoginComponent implements OnInit {
       // Obtenemos el email y la contraseña
       const { email, password } = this.loginForm.value;
 
-      console.log('Intentando iniciar sesión con Email:', { email, password });
+  
 
       // --- Preparamos futura llamada al servicio de autenticación ---
       // Llamamos a AuthService para enviar las credenciales
       /*
       this.authService.login(email, password).subscribe({
         next: (response) => {
-          console.log('Login exitoso!', response);
           this.isLoading = false;
           this.router.navigate(['/dashboard']);
         },
@@ -65,10 +64,8 @@ export class LoginComponent implements OnInit {
       setTimeout(() => {
         this.isLoading = false;
         if (email === 'cliente@prueba.com' && password === 'password') { //credenciales de prueba
-          console.log('Simulación: Login exitoso!');
           this.errorMessage = 'Correcto!';
         } else {
-          console.log('Simulación: Email o contraseña incorrectos.');
           this.errorMessage = 'Email o contraseña incorrectos.';
         }
       }, 1500);
@@ -76,7 +73,6 @@ export class LoginComponent implements OnInit {
     } else {
       this.loginForm.markAllAsTouched();
       this.errorMessage = 'Por favor, introduce un email y una contraseña válidos.';
-      console.log('Formulario inválido. Revisa los campos.');
     }
   }
 

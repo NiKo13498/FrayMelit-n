@@ -7,6 +7,7 @@
 </header>
 
 <!-- Botones de filtro -->
+<!-- Botones de filtro -->
 <div
   class="
     bg-gray-200 py-4
@@ -45,37 +46,34 @@
 <!-- Lightbox Overlay -->
 <div
   *ngIf="lightboxOpen"
-  class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 overlay open"
+  class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50
+         opacity-100 transition-opacity duration-[600ms] ease-out"
   (click)="closeLightbox()"
 >
-  <!-- Contenedor interior: cualquier clic en este DIV cierra -->
-  <div
-    class="relative max-w-4xl w-full mx-4"
-    (click)="closeLightbox()"
-  >
-    <!-- Cerrar -->
+  <div class="relative max-w-4xl w-full mx-4">
+    <!-- Cerrar (área grande) -->
     <button
-      class="absolute top-2 right-2 text-white text-4xl z-20 p-2"
+      class="absolute top-0 right-0 text-white text-5xl z-20 p-6"
       (click)="$event.stopPropagation(); closeLightbox()"
     >&times;</button>
 
-    <!-- Flecha izquierda -->
+    <!-- Flecha izquierda (área amplia) -->
     <button
-      class="absolute left-2 top-1/2 transform -translate-y-1/2 text-white text-4xl z-20 p-2"
+      class="absolute left-0 top-1/2 transform -translate-y-1/2 text-white text-5xl z-20 p-6"
       (click)="$event.stopPropagation(); prevImage()"
     >&lsaquo;</button>
 
     <!-- Imagen grande -->
     <img
       [src]="filteredImages[currentIndex].src"
-      class="w-full max-h-[80vh] object-contain rounded-md lightbox-img"
+      class="w-full max-h-[80vh] object-contain rounded-md cursor-pointer animate-scale-in"
       alt=""
       (click)="$event.stopPropagation()"
     />
 
-    <!-- Flecha derecha -->
+    <!-- Flecha derecha (área amplia) -->
     <button
-      class="absolute right-2 top-1/2 transform -translate-y-1/2 text-white text-4xl z-20 p-2"
+      class="absolute right-0 top-1/2 transform -translate-y-1/2 text-white text-5xl z-20 p-6"
       (click)="$event.stopPropagation(); nextImage()"
     >&rsaquo;</button>
   </div>

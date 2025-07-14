@@ -17,7 +17,7 @@ interface Message {
   standalone: true,
   imports: [CommonModule, FormsModule],
   templateUrl: './user-role.component.html',
-  styleUrls: ['./user-role.component.css']
+  styleUrls: []
 })
 export class UserRoleComponent implements OnInit {
   // Datos del usuario

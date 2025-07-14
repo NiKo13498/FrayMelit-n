@@ -4,7 +4,7 @@ import { Component } from '@angular/core';
   selector: 'app-cookies-policy',
   imports: [],
   templateUrl: './cookies-policy.component.html',
-  styleUrl: './cookies-policy.component.css'
+  styleUrls: []
 })
 export class CookiesPolicyComponent {
 

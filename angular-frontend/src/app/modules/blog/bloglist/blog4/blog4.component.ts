@@ -4,7 +4,6 @@ import { Component } from '@angular/core';
   selector: 'app-blog4',
   imports: [],
   templateUrl: './blog4.component.html',
-  styleUrl: './blog4.component.css'
 })
 export class Blog4Component {
 

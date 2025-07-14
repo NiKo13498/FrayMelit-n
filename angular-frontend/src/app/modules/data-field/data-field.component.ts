@@ -23,8 +23,6 @@ export class DataFieldComponent {
       return;
     }
 
-    // Aquí puedes añadir llamada a backend, por ejemplo
-    console.log('Reserva enviada:', this.formData);
 
     // Mostrar mensaje emergente
     this.showToast = true;
