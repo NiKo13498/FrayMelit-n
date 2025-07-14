@@ -4,13 +4,16 @@ import { NavbarComponent } from './shared/components/navbar/navbar.component'; /
 import { FooterComponent } from './shared/components/footer/footer.component'; // Importa el componente Footer para incluirlo condicionalmente
 
 
+
 @Component({
+
 
   selector: 'app-root', // Selector HTML del componente raíz
   standalone: true, // Marca este componente como standalone (no depende de NgModule)
   imports: [RouterOutlet, NavbarComponent, FooterComponent], // Importa los componentes y módulos necesarios para su HTML
   templateUrl: './app.component.html', // Ruta del archivo HTML asociado al componente
   styleUrl: './app.component.css' // Ruta del archivo de estilos del componente
+
 
 })
 export class AppComponent {
