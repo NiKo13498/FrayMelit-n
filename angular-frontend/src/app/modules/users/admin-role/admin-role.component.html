@@ -1,7 +1,22 @@
-<div class="flex h-screen"> <!-- Contenedor principal: layout horizontal a pantalla completa -->
+<div class="flex flex-col md:flex-row h-screen"> <!-- Layout adaptable con columnas en móvil y filas en escritorio -->
+
+<!-- Botón hamburguesa visible solo en móviles -->
+<button class="md:hidden bg-[#8EAD83] text-white p-2 m-2 rounded self-start flex items-center"
+        (click)="isMenuOpen = !isMenuOpen"> <!-- ← Abre/cierra el menú en móvil -->
+  <img src="assets/img/icons/iconserve.svg" class="w-6 h-6 mr-2" alt="menu icon" />
+  Menú
+</button>
+
 
   <!-- Menú lateral -->
-  <aside class="w-64 bg-[#E4E8E2] text-gray p-4"> <!-- Aside lateral con fondo oscuro y texto blanco -->
+<aside
+  class="w-full md:w-64 bg-[#E4E8E2] text-gray p-4 flex-shrink-0"
+  [ngClass]="{
+    'block': isMenuOpen,       
+    'hidden': !isMenuOpen       
+  }"
+  [class.md:block]="true">      <!-- ← Siempre visible en escritorio -->
+
 
     <div class="flex items-center justify-center mb-6 bg-[#8EAD83] py-2 rounded"> <!-- Título del panel -->
       <img src="assets/img/icons/estrella.png" alt="icono estrella" class="w-5 h-5 mr-2" /> <!-- Icono estrella -->
@@ -10,32 +25,66 @@
 
     <nav class="flex flex-col space-y-2"> <!-- Navegación vertical con espaciado entre botones -->
 
-      <button
-        class="text-left hover:bg-[#8EAD83] p-2 rounded flex items-center" (click)="selectedSection = 'reservas'"> <!-- Botón para mostrar la sección reservas -->
-        <img src="assets/img/icons/reserva-icon.png" alt="icono reserva" class="w-5 h-5 mr-2 " />
-        Reservas
-      </button>
 
-      <button
-        class="text-left hover:bg-[#8EAD83] p-2 rounded flex items-center" (click)="selectedSection = 'usuarios'"> <!-- Botón para mostrar la sección usuarios -->
-        <img src="assets/img/icons/usuarios-icon.png" alt="icono usuarios" class="w-5 h-5 mr-2"  />
-        Usuarios
-      </button>
+<!-- RESERVAS -->
+    <button
+      class="text-left p-2 rounded flex items-center"
+      [ngClass]="{
+        'bg-[#8EAD83] text-black': selectedSection === 'reservas',
+        'hover:bg-[#8EAD83]': selectedSection !== 'reservas'
+      }"
+      (click)="selectedSection = 'reservas'">
+      <img src="assets/img/icons/reserva-icon.png" alt="icono reserva" class="w-5 h-5 mr-2" />
+      Reservas
+    </button>
 
-      <button class="text-left hover:bg-[#8EAD83] p-2 rounded flex items-center" (click)="selectedSection = 'mensajes'"> <!-- Botón para mostrar la sección mensajes -->
-        <img src="assets/img/icons/mensajes-icon.png" alt="icono mensajes" class="w-5 h-5 mr-2" />
-        Mensajes
-      </button>
+    <!-- USUARIOS -->
+    <button
+      class="text-left p-2 rounded flex items-center"
+      [ngClass]="{
+        'bg-[#8EAD83] text-black': selectedSection === 'usuarios',
+        'hover:bg-[#8EAD83]': selectedSection !== 'usuarios'
+      }"
+      (click)="selectedSection = 'usuarios'">
+      <img src="assets/img/icons/usuarios-icon.png" alt="icono usuarios" class="w-5 h-5 mr-2" />
+      Usuarios
+    </button>
 
-      <button class="text-left hover:bg-[#8EAD83] p-2 rounded flex items-center" (click)="selectedSection = 'carta'"> <!-- Botón para mostrar la sección carta -->
-        <img src="assets/img/icons/carta-icon.png" alt="icono carta" class="w-5 h-5 mr-2" />
-        Carta
-      </button>
+    <!-- MENSAJES -->
+    <button
+      class="text-left p-2 rounded flex items-center"
+      [ngClass]="{
+        'bg-[#8EAD83] text-black': selectedSection === 'mensajes',
+        'hover:bg-[#8EAD83]': selectedSection !== 'mensajes'
+      }"
+      (click)="selectedSection = 'mensajes'">
+      <img src="assets/img/icons/mensajes-icon.png" alt="icono mensajes" class="w-5 h-5 mr-2" />
+      Mensajes
+    </button>
 
-      <button class="text-left hover:bg-[#8EAD83] p-2 rounded flex items-center" (click)="selectedSection = 'blog'"> <!-- Botón para mostrar la sección blog -->
-        <img src="assets/img/icons/blog-icon.png" alt="icono blog" class="w-5 h-5 mr-2" />
-        Blog
-      </button>
+    <!-- CARTA -->
+    <button
+      class="text-left p-2 rounded flex items-center"
+      [ngClass]="{
+        'bg-[#8EAD83] text-black': selectedSection === 'carta',
+        'hover:bg-[#8EAD83]': selectedSection !== 'carta'
+      }"
+      (click)="selectedSection = 'carta'">
+      <img src="assets/img/icons/carta-icon.png" alt="icono carta" class="w-5 h-5 mr-2" />
+      Carta
+    </button>
+
+    <!-- BLOG -->
+    <button
+      class="text-left p-2 rounded flex items-center"
+      [ngClass]="{
+        'bg-[#8EAD83] text-black': selectedSection === 'blog',
+        'hover:bg-[#8EAD83]': selectedSection !== 'blog'
+      }"
+      (click)="selectedSection = 'blog'">
+      <img src="assets/img/icons/blog-icon.png" alt="icono blog" class="w-5 h-5 mr-2" />
+      Blog
+    </button>
 
     </nav>
   </aside>
@@ -52,192 +101,506 @@
 
     <h1 class="text-3xl font-bold mb-4 text-center"> {{ selectedSection | titlecase }} </h1> <!-- Título de la sección actual, con mayúscula inicial -->
 
-    <div *ngIf="selectedSection === 'reservas'"> <!-- Sección: Reservas -->
+
+  <!-- Sección: Reservas -->
+   
+      <!-- TABLA DE RESERVAS PARA ESCRITORIO -->
+      <div *ngIf="selectedSection === 'reservas'" class="hidden md:block"> <!-- ← Solo visible en pantallas md o mayores -->
+
+        <table class="min-w-full bg-white rounded shadow"> <!-- Tabla clásica -->
+          <thead>
+            <tr class="bg-[#054f37] text-left text-white">
+              <th class="p-2">Fecha</th>
+              <th class="p-2">Hora</th>
+              <th class="p-2">Comensales</th>
+              <th class="p-2">Mesa</th>
+              <th class="p-2">Nombre</th>
+              <th class="p-2">Teléfono</th>
+              <th class="p-2 w-32"></th>
+            </tr> 
+          </thead>
+          <tbody>
+            <tr *ngFor="let reserva of reservas" class="border-t hover:bg-gray-100">
+              <td class="p-2">{{ reserva.fecha }}</td>
+              <td class="p-2">{{ reserva.hora }}</td>
+              <td class="p-2">{{ reserva.comensales }}</td>
+              <td class="p-2">{{ reserva.mesa }}</td>
+              <td class="p-2">{{ reserva.nombre }}</td>
+              <td class="p-2">{{ reserva.telefono }}</td>
+              <td class="px-1 py-2">
+                <div class="flex overflow-hidden rounded-full w-fit mx-auto">
+                  <button class="hover:scale-110 transition-transform">
+                    <img src="assets/img/icons/editar.png" alt="Editar" />
+                  </button>
+                  <button class="hover:scale-110 transition-transform">
+                    <img src="assets/img/icons/borrar.png" alt="Eliminar" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
 
-      <table class="min-w-full bg-white rounded shadow"> <!-- Tabla de reservas con estilo -->
-        <thead>
-          <tr class="bg-[#054f37] text-left text-white"> <!-- Fila de cabecera con fondo gris claro -->
-            <th class="p-2">Fecha</th> <!-- Cabecera: Fecha -->
-            <th class="p-2">Hora</th> <!-- Cabecera: Hora -->
-            <th class="p-2">Comensales</th> <!-- Cabecera: Comensales -->
-            <th class="p-2">Mesa</th> <!-- Cabecera: Mesa -->
-            <th class="p-2">Nombre</th> <!-- Cabecera: Nombre de la persona -->
-            <th class="p-2">Teléfono</th> <!-- Cabecera: Teléfono -->
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let reserva of reservas" class="border-t hover:bg-gray-100"> <!-- Itera sobre la lista de reservas y crea una fila por cada una -->
-            <td class="p-2">{{ reserva.fecha }}</td> <!-- Celda: fecha -->
-            <td class="p-2">{{ reserva.hora }}</td> <!-- Celda: hora -->
-            <td class="p-2">{{ reserva.comensales }}</td> <!-- Celda: número de comensales -->
-            <td class="p-2">{{ reserva.mesa }}</td> <!-- Celda: número de mesa -->
-            <td class="p-2">{{ reserva.nombre }}</td> <!-- Celda: nombre -->
-            <td class="p-2">{{ reserva.telefono }}</td> <!-- Celda: teléfono -->
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <!-- VISTA MÓVIL: Tarjetas por reserva -->
+      <div *ngIf="selectedSection === 'reservas'" class="space-y-4 md:hidden"> <!-- ← Solo visible en móvil -->
 
-    <div *ngIf="selectedSection === 'usuarios'"> <!-- Sección: Usuarios -->
+        <div *ngFor="let reserva of reservas" class="bg-white rounded shadow p-4 text-sm">
+          <div class="flex justify-between">
+            <span class="font-semibold">Fecha:</span>
+            <span>{{ reserva.fecha }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Hora:</span>
+            <span>{{ reserva.hora }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Comensales:</span>
+            <span>{{ reserva.comensales }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Mesa:</span>
+            <span>{{ reserva.mesa }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Nombre:</span>
+            <span>{{ reserva.nombre }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Teléfono:</span>
+            <span>{{ reserva.telefono }}</span>
+          </div>
 
-      <table class="min-w-full bg-white rounded shadow">
-        <thead>
-          <tr class="bg-[#054f37] text-left text-white">
-            <th class="p-2">Nombre</th> <!-- Cabecera: nombre -->
-            <th class="p-2">Email</th> <!-- Cabecera: email -->
-            <th class="p-2">Rol</th> <!-- Cabecera: rol -->
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let usuario of usuarios" class="border-t hover:bg-gray-100"> <!-- Recorre la lista de usuarios -->
-            <td class="p-2">{{ usuario.nombre }}</td> <!-- Nombre del usuario -->
-            <td class="p-2">{{ usuario.email }}</td> <!-- Email del usuario -->
-            <td class="p-2 capitalize">{{ usuario.rol }}</td> <!-- Rol del usuario -->
-          </tr>
-        </tbody>
-      </table>
-    </div>
+          <!-- Botones -->
+          <div class="flex justify-center gap-4 mt-4">
+            <button>
+              <img src="assets/img/icons/editar.png" alt="Editar" class="w-15 h-8" />
+            </button>
+            <button>
+              <img src="assets/img/icons/borrar.png" alt="Eliminar" class="w-15 h-8" />
+            </button>
+          </div>
+        </div>
 
-    <div *ngIf="selectedSection === 'mensajes'" class="flex h-[80vh]"> <!-- Sección: Mensajes -->
+      </div>
 
-      <div class="w-1/3 border-r border-gray-300 overflow-y-auto"> <!-- Columna izquierda: lista de mensajes -->
-        <div *ngFor="let mensaje of mensajes; let i = index"
-             class="flex items-center justify-between px-4 py-2 cursor-pointer"
-             [class.bg-[#8EAD83]]="i === selectedMensajeIndex"
-             (click)="selectedMensajeIndex = i">
-          <span>{{ mensaje.nombre }}</span> <!-- Nombre del remitente -->
 
-          <button (click)="mensajes.splice(i, 1); selectedMensajeIndex = null" class="text-gray-500 hover:text-red-600"> 
-                  <img src="assets/img/icons/papelera.png" alt="icono papelera" class="w-5 h-5 mr-2 hover:scale-150 transition-transform" />
-          </button> <!-- Botón eliminar mensaje -->
+
+
+
+
+
+
+<!-- Sección: Usuarios -->
+
+      <!-- USUARIOS: VISTA DE ESCRITORIO -->
+      <div *ngIf="selectedSection === 'usuarios'" class="hidden md:block"> <!-- ← Oculto en móvil -->
+
+        <table class="min-w-full bg-white rounded shadow">
+          <thead>
+            <tr class="bg-[#054f37] text-left text-white">
+              <th class="p-2">Nombre</th>
+              <th class="p-2">Email</th>
+              <th class="p-2">Rol</th>
+              <th class="p-2 w-32"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let usuario of usuarios" class="border-t hover:bg-gray-100">
+              <td class="p-2">{{ usuario.nombre }}</td>
+              <td class="p-2">{{ usuario.email }}</td>
+              <td class="p-2 capitalize">{{ usuario.rol }}</td>
+              <td class="px-1 py-2">
+                <div class="flex overflow-hidden rounded-full w-fit mx-auto">
+                  <button class="hover:scale-110 transition-transform">
+                    <img src="assets/img/icons/editar.png" alt="Editar" />
+                  </button>
+                  <button class="hover:scale-110 transition-transform">
+                    <img src="assets/img/icons/borrar.png" alt="Eliminar" />
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+
+
+      <!-- USUARIOS: VISTA MÓVIL -->
+      <div *ngIf="selectedSection === 'usuarios'" class="md:hidden space-y-4"> <!-- ← Oculto en escritorio -->
+
+        <div *ngFor="let usuario of usuarios" class="bg-white rounded shadow p-4 text-sm">
+          <div class="flex justify-between">
+            <span class="font-semibold">Nombre:</span>
+            <span>{{ usuario.nombre }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Email:</span>
+            <span class="break-all text-right">{{ usuario.email }}</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="font-semibold">Rol:</span>
+            <span class="capitalize">{{ usuario.rol }}</span>
+          </div>
+
+          <!-- Botones -->
+          <div class="flex justify-center gap-6 mt-4">
+            <button>
+              <img src="assets/img/icons/editar.png" alt="Editar" class="w-15 h-8" />
+            </button>
+            <button>
+              <img src="assets/img/icons/borrar.png" alt="Eliminar" class="w-15 h-8" />
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- Sección: Mensajes -->
+
+
+      <!-- MENSAJES: VISTA DE ESCRITORIO -->
+      <div *ngIf="selectedSection === 'mensajes'" class="hidden md:flex h-[80vh]"> <!-- ← Solo escritorio -->
+
+        <!-- Lista de mensajes -->
+        <div class="w-1/3 border-r border-gray-300 overflow-y-auto">
+          <div *ngFor="let mensaje of mensajes; let i = index"
+              class="flex items-center justify-between px-4 py-2 cursor-pointer"
+              [class.bg-[#8EAD83]]="i === selectedMensajeIndex"
+              (click)="selectedMensajeIndex = i">
+            <span>{{ mensaje.nombre }}</span>
+            <button (click)="mensajes.splice(i, 1); selectedMensajeIndex = null"
+                    class="text-gray-500 hover:text-red-600">
+              <img src="assets/img/icons/papelera.png" alt="Eliminar" class="w-5 h-5 mr-2 hover:scale-150 transition-transform" />
+            </button>
+          </div>
+        </div>
+
+        <!-- Conversación -->
+        <div class="flex-1 flex flex-col justify-between p-4">
+          <ng-container *ngIf="selectedMensajeIndex !== null">
+            <div class="flex justify-between items-center border-b pb-2 mb-4">
+              <h2 class="text-xl font-semibold">{{ mensajes[selectedMensajeIndex].nombre }}</h2>
+              <button (click)="selectedMensajeIndex = null"
+                      class="text-2xl font-bold text-gray-600 hover:text-red-500">×</button>
+            </div>
+
+            <div class="space-y-2 overflow-y-auto flex-1 mb-4">
+              <div *ngFor="let msg of mensajes[selectedMensajeIndex].conversacion">
+                <div [ngClass]="{
+                    'bg-[#8EAD83] text-left': msg.autor === 'cliente',
+                    'bg-gray-200 text-right ml-auto border-2': msg.autor === 'admin'
+                  }"
+                  class="p-2 rounded max-w-md border border-gray-400">
+                  {{ msg.texto }}
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center space-x-2">
+              <input [(ngModel)]="nuevoMensaje"
+                    type="text"
+                    placeholder="Escribe una respuesta..."
+                    class="flex-1 p-2 border rounded" />
+              <button (click)="enviarMensaje()"
+                      class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 hover:scale-110 transition-transform">➤</button>
+            </div>
+          </ng-container>
         </div>
       </div>
 
-      <div class="flex-1 flex flex-col justify-between p-4"> <!-- Columna derecha: conversación -->
-        <ng-container *ngIf="selectedMensajeIndex !== null">
-          <div class="flex justify-between items-center border-b pb-2 mb-4">
-            <h2 class="text-xl font-semibold">{{ mensajes[selectedMensajeIndex].nombre }}</h2>
-            <button (click)="selectedMensajeIndex = null"
-                    class="text-2xl font-bold text-gray-600 hover:text-red-500"> × </button>
-          </div>
 
-          <div class="space-y-2 overflow-y-auto flex-1 mb-4"> <!-- Mensajes tipo chat -->
+      <!-- MENSAJES: VISTA MÓVIL -->
+      <div *ngIf="selectedSection === 'mensajes'" class="md:hidden space-y-4"> <!-- ← Solo en móvil -->
+
+        <!-- Lista de usuarios con botones -->
+        <div class="bg-white rounded shadow p-4">
+          <h3 class="text-lg font-semibold mb-2">Mensajes recibidos</h3>
+          <ul class="divide-y">
+            <li *ngFor="let mensaje of mensajes; let i = index"
+                class="flex justify-between items-center py-2">
+              <button (click)="selectedMensajeIndex = i"
+                      [ngClass]="{'text-[#054f37] font-semibold': selectedMensajeIndex === i}"
+                      class="text-left w-full">
+                {{ mensaje.nombre }}
+              </button>
+              <button (click)="mensajes.splice(i, 1); selectedMensajeIndex = null"
+                      class="ml-4">
+                <img src="assets/img/icons/papelera.png" alt="Eliminar" class="w-6 h-6 hover:scale-125 transition-transform" />
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Conversación seleccionada -->
+        <div *ngIf="selectedMensajeIndex !== null" class="bg-white rounded shadow p-4">
+          <h3 class="text-lg font-semibold mb-4">{{ mensajes[selectedMensajeIndex].nombre }}</h3>
+
+          <div class="space-y-2 mb-4">
             <div *ngFor="let msg of mensajes[selectedMensajeIndex].conversacion">
               <div [ngClass]="{
-                'bg-[#8EAD83] text-left': msg.autor === 'cliente',
-                'bg-gray-200 text-right ml-auto border-2 border-solid ': msg.autor === 'admin'
-              }" class="p-2 rounded max-w-md rounded max-w-md border border-gray-400">
+                  'bg-[#8EAD83] text-left': msg.autor === 'cliente',
+                  'bg-gray-200 text-right ml-auto border-2': msg.autor === 'admin'
+                }"
+                class="p-2 rounded max-w-full border border-gray-400">
                 {{ msg.texto }}
               </div>
             </div>
           </div>
 
-          <div class="flex items-center space-x-2"> <!-- Campo de respuesta -->
+          <div class="flex items-center space-x-2">
             <input [(ngModel)]="nuevoMensaje"
-                   type="text"
-                   placeholder="Escribe una respuesta..."
-                   class="flex-1 p-2 border rounded" />
+                  type="text"
+                  placeholder="Responder..."
+                  class="flex-1 p-2 border rounded text-sm" />
             <button (click)="enviarMensaje()"
-                    class="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600"> ➤ </button>
+                    class="bg-green-500 text-white px-3 py-2 rounded ">➤</button>
           </div>
-        </ng-container>
-      </div>
-    </div>
-
-    <div *ngIf="selectedSection === 'carta'"> <!-- Sección: Carta -->
-
-
-      <table class="min-w-full bg-white rounded shadow text-left">
-        <thead>
-          <tr class="bg-gray-200">
-            <th class="p-2">Imagen</th>
-            <th class="p-2">Nombre</th>
-            <th class="p-2">Traducción</th>
-            <th class="p-2">Precio</th>
-            <th class="p-2">Acciones</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let plato of carta" class="border-t hover:bg-gray-50">
-            <td class="p-2"> </td>
-            <td class="p-2">{{ plato.nombre }}</td>
-            <td class="p-2 italic text-gray-600">{{ plato.traduccion }}</td>
-            <td class="p-2 font-medium">{{ plato.precio }}</td>
-            <td class="p-2">
-              <button class="text-blue-600 hover:underline mr-2">Editar</button>
-              <button class="text-red-600 hover:underline">Eliminar</button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-
-
-
-    <div *ngIf="selectedSection === 'blog'" class="flex h-[80vh] space-x-4"> <!-- Sección: Blog con dos columnas -->
-
-      <!-- Columna izquierda: lista de posts -->
-      <div class="w-1/3 border-r border-gray-300 overflow-y-auto p-2"> <!-- Lista de blogs -->
-        <div *ngFor="let post of blog; let i = index"
-            class="cursor-pointer px-4 py-2 rounded hover:bg-[#8EAD83]"
-            [class.bg-[#8EAD83]]="i === selectedPostIndex"
-            (click)="selectedPostIndex = i"> <!-- Selecciona el post -->
-          <h3 class="font-semibold text-md">{{ post.titulo }}</h3>
-          <p class="text-sm text-gray-500 truncate">{{ post.resumen }}</p>
         </div>
-        <button class="mt-4 w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">+ Añadir post</button> <!-- Botón de añadir post -->
       </div>
 
-      <!-- Columna derecha: formulario de edición -->
-      <div class="flex-1 p-4">
-        <ng-container *ngIf="selectedPostIndex !== null">
-          <h3 class="text-xl font-bold mb-4">Modificar Post</h3>
-          <div class="space-y-4">
-            <label class="block">
-              <span class="text-sm font-medium">Título</span>
-              <input [(ngModel)]="blog[selectedPostIndex].titulo" class="w-full border rounded p-2 mt-1" />
-            </label>
 
-            <label class="block">
-              <span class="text-sm font-medium">Resumen</span>
-              <textarea [(ngModel)]="blog[selectedPostIndex].resumen" class="w-full border rounded p-2 mt-1" rows="4"></textarea>
-            </label>
 
-            
 
-            <!-- Para añadir imagen -->
-            <!-- Botón con imagen de clip que abre el input de archivo -->
-            <div class="flex items-center space-x-2">
-              <label for="imagenPost" class="cursor-pointer flex items-center">
-                <img src="assets/img/icons/clip.png" alt="Adjuntar imagen" class="w-6 h-6 hover:scale-110 transition-transform " /> <!-- Tu imagen de clip -->
-              </label>
-              <input type="file" id="imagenPost" (change)="onImagenSeleccionada($event)" class="hidden" /> <!-- Input oculto -->
+
+
+
+
+<!-- Sección: Carta -->
+
+
+
+<!-- CARTA: VISTA DE ESCRITORIO -->
+<div *ngIf="selectedSection === 'carta'" class="hidden md:flex"> <!-- ← Solo escritorio -->
+
+  <!-- Submenú lateral -->
+  <div class="w-64 pr-4">
+    <ul class="text-sm font-medium space-y-2">
+      <li *ngFor="let key of cartaKeys">
+        <button
+          (click)="selectedCartaSubsection = key"
+          class="text-left p-2 rounded flex items-center w-full"
+          [ngClass]="{
+            'bg-[#8EAD83] text-black': selectedCartaSubsection === key,
+            'hover:bg-[#8EAD83]': selectedCartaSubsection !== key
+          }">
+          <span class="mr-2">▶</span><span>{{ formatCartaTitle(key) }}</span>
+        </button>
+      </li>
+    </ul>
+  </div>
+
+  <!-- Tabla de platos -->
+  <div class="flex-1">
+    <h2 class="text-center text-xl font-semibold uppercase mb-4">{{ formatCartaTitle(selectedCartaSubsection) }}</h2>
+    <table class="min-w-full bg-white rounded shadow text-left">
+      <tbody>
+        <tr *ngFor="let plato of platosCarta[selectedCartaSubsection]" class="border-t hover:bg-gray-50">
+          <td class="p-2 w-6">
+            <img src="assets/img/icons/ocultar.png" alt="ocultar" class="w-5 h-5" />
+          </td>
+          <td class="p-2">
+            <div class="font-semibold text-sm leading-tight">{{ plato.nombre }}</div>
+            <div class="italic text-xs text-gray-600">{{ plato.traduccion }}</div>
+          </td>
+          <td class="p-2 text-right font-medium whitespace-nowrap">{{ plato.precio }}</td>
+          <td class="px-1 py-2">
+            <div class="flex overflow-hidden rounded-full w-fit mx-auto">
+              <button><img src="assets/img/icons/editar.png" alt="Editar" /></button>
+              <button><img src="assets/img/icons/borrar.png" alt="Eliminar" /></button>
             </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="flex justify-center mt-4">
+      <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 hover:scale-90 transition-transform">
+        MODIFICAR IMAGEN
+      </button>
+    </div>
+  </div>
+
+</div>
 
 
-            <!-- Vista previa de la imagen seleccionada -->
-            <div *ngIf="blog[selectedPostIndex].imagen" class="mt-2 flex items-center space-x-4"> <!-- Miniatura + papelera -->
-              <div>
-                <span class="text-sm text-gray-600 block mb-1">Imagen seleccionada:</span>
-                <img [src]="blog[selectedPostIndex].imagen" alt="Miniatura" class="w-32 h-auto border rounded" />
-              </div>
+<!-- CARTA: VISTA MÓVIL -->
+<div *ngIf="selectedSection === 'carta'" class="md:hidden space-y-4"> <!-- ← Solo móvil -->
 
-              <button (click)="eliminarImagen()" class="hover:scale-150 transition-transform">
-                <img src="assets/img/icons/papelera.png" alt="Eliminar imagen" class="w-6 h-6" /> <!-- Icono de papelera -->
-              </button>
-            </div>
+  <!-- Menú desplegable -->
+  <div class="bg-white p-4 rounded shadow">
+    <label class="block mb-2 font-semibold">Categoría:</label>
+    <select [(ngModel)]="selectedCartaSubsection" class="w-full border rounded p-2">
+      <option *ngFor="let key of cartaKeys" [value]="key">{{ formatCartaTitle(key) }}</option>
+    </select>
+  </div>
 
-            
-            <div class="flex space-x-2">
-              <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Actualizar post</button>
-              <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700">Eliminar</button>
-            </div>
-          </div>
-        </ng-container>
+  <!-- Lista de platos -->
+  <div *ngIf="platosCarta[selectedCartaSubsection]" class="space-y-4">
+    <div *ngFor="let plato of platosCarta[selectedCartaSubsection]" class="bg-white rounded shadow p-4">
+      <div class="font-semibold">{{ plato.nombre }}</div>
+      <div class="italic text-sm text-gray-600">{{ plato.traduccion }}</div>
+      <div class="text-right font-medium mt-2">{{ plato.precio }}</div>
+
+      <!-- Botones -->
+      <div class="flex justify-center gap-6 mt-4">
+        <button >
+          <img src="assets/img/icons/editar.png" alt="Editar" class="w-15 h-8" />
+        </button>
+        <button >
+          <img src="assets/img/icons/borrar.png" alt="Eliminar" class="w-15 h-8" />
+        </button>
       </div>
     </div>
+  </div>
+</div>
+
+
+
+<!-- Sección: Blog  -->
+
+
+ <!-- BLOG: VISTA DE ESCRITORIO -->
+<div *ngIf="selectedSection === 'blog'" class="hidden md:flex h-[80vh] space-x-4"> <!-- ← Solo escritorio -->
+
+  <!-- Lista de posts -->
+  <div class="w-1/3 border-r border-gray-300 overflow-y-auto p-2">
+    <div *ngFor="let post of blog; let i = index"
+        class="cursor-pointer px-4 py-2 rounded hover:bg-[#8EAD83]"
+        [class.bg-[#8EAD83]]="i === selectedPostIndex"
+        (click)="selectedPostIndex = i">
+      <h3 class="font-semibold text-xl">{{ post.titulo }}</h3>
+    </div>
+
+    <button class="mt-4 w-full bg-green-600 text-white py-4 rounded hover:bg-green-700 hover:scale-90 transition-transform">
+      + AÑADIR POST NUEVO
+    </button>
+  </div>
+
+  <!-- Formulario de edición -->
+  <div class="flex-1 p-4">
+    <ng-container *ngIf="selectedPostIndex !== null">
+      <h3 class="text-xl font-bold mb-4">Modificar Post</h3>
+      <div class="space-y-4">
+        <label class="block">
+          <span class="text-sm font-medium">Título</span>
+          <input [(ngModel)]="blog[selectedPostIndex].titulo" class="w-full border rounded p-2 mt-1" />
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-medium">Resumen</span>
+          <textarea [(ngModel)]="blog[selectedPostIndex].resumen" class="w-full border rounded p-2 mt-1" rows="4"></textarea>
+        </label>
+
+        <div *ngIf="blog[selectedPostIndex].imagen" class="mt-2 flex items-center space-x-4">
+          <div>
+            <span class="text-sm text-gray-600 block mb-1">Imagen seleccionada:</span>
+            <img [src]="blog[selectedPostIndex].imagen" alt="Miniatura" class="w-32 h-auto border rounded" />
+          </div>
+          <button (click)="eliminarImagen()" class="hover:scale-150 transition-transform">
+            <img src="assets/img/icons/papelera.png" alt="Eliminar imagen" class="w-6 h-6" />
+          </button>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <label for="imagenPost" class="cursor-pointer flex items-center">
+            <img src="assets/img/icons/clip.png" alt="Adjuntar imagen" class="w-6 h-6 hover:scale-110 transition-transform" />
+          </label>
+          <input type="file" id="imagenPost" (change)="onImagenSeleccionada($event)" class="hidden" />
+
+          <button class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 hover:scale-90 transition-transform">
+            Actualizar post
+          </button>
+          <button class="bg-red-600 text-white px-4 py-2 rounded hover:bg-red-700 hover:scale-90 transition-transform">
+            Eliminar
+          </button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+</div>
+
+
+<!-- BLOG: VISTA MÓVIL -->
+<div *ngIf="selectedSection === 'blog'" class="md:hidden space-y-6"> <!-- ← Solo móvil -->
+
+  <!-- Lista de posts -->
+  <div class="bg-white rounded shadow p-4">
+    <h3 class="text-lg font-bold mb-2">Entradas del blog</h3>
+    <ul class="divide-y">
+<li *ngFor="let post of blog; let i = index"
+    class="py-2"
+    [ngClass]="{ 'bg-[#8EAD83] text-black rounded': selectedPostIndex === i }"> <!-- ← Color de selección -->
+  <button (click)="selectedPostIndex = i"
+          class="w-full text-left font-medium">
+    {{ post.titulo }}
+  </button>
+</li>
+
+    </ul>
+
+    <button class="mt-4 w-full bg-green-600 text-white py-3 rounded hover:bg-green-700 hover:scale-90 transition-transform">
+      + AÑADIR POST NUEVO
+    </button>
+  </div>
+
+  <!-- Formulario de edición del post seleccionado -->
+  <div *ngIf="selectedPostIndex !== null" class="bg-white rounded shadow p-4">
+    <h3 class="text-lg font-bold mb-4">Modificar Post</h3>
+    
+    <label class="block mb-4">
+      <span class="text-sm font-medium">Título</span>
+      <input [(ngModel)]="blog[selectedPostIndex].titulo" class="w-full border rounded p-2 mt-1" />
+    </label>
+
+    <label class="block mb-4">
+      <span class="text-sm font-medium">Resumen</span>
+      <textarea [(ngModel)]="blog[selectedPostIndex].resumen" class="w-full border rounded p-2 mt-1" rows="4"></textarea>
+    </label>
+
+    <div *ngIf="blog[selectedPostIndex].imagen" class="mb-4">
+      <span class="text-sm text-gray-600 block mb-1">Imagen seleccionada:</span>
+      <img [src]="blog[selectedPostIndex].imagen" alt="Miniatura" class="w-full max-w-xs border rounded" />
+      <button (click)="eliminarImagen()" class="hover:scale-125 transition-transform mt-2 block">
+        <img src="assets/img/icons/papelera.png" alt="Eliminar imagen" class="w-6 h-6 mx-auto" />
+      </button>
+    </div>
+
+    <div class="flex items-center space-x-4 mb-4">
+      <label for="imagenPostMobile" class="cursor-pointer flex items-center">
+        <img src="assets/img/icons/clip.png" alt="Adjuntar imagen" class="w-6 h-6 hover:scale-110 transition-transform" />
+      </label>
+      <input type="file" id="imagenPostMobile" (change)="onImagenSeleccionada($event)" class="hidden" />
+    </div>
+
+    <div class="flex justify-between space-x-4">
+      <button class="w-full bg-green-600 text-white py-2 rounded hover:bg-green-700 hover:scale-90 transition-transform">
+        Actualizar post
+      </button>
+      <button class="w-full bg-red-600 text-white py-2 rounded hover:bg-red-700 hover:scale-90 transition-transform">
+        Eliminar
+      </button>
+    </div>
+  </div>
+</div>
+
+
 
   </main>
 </div>
