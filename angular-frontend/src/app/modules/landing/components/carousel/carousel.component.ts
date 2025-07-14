@@ -16,6 +16,7 @@ export class CarouselComponent implements OnInit {
     '/assets/img/landing7.jpg'
   ];
 
+ // duplicamos las imágenes para que el carrusel tenga un efecto de bucle infinito
   imagesLoop = [...this.images, ...this.images];
 
   currentIndex = 0;
@@ -23,21 +24,24 @@ export class CarouselComponent implements OnInit {
 
   ngOnInit(): void {
     setInterval(() => {
-      this.currentIndex++;
+      this.currentIndex++; // avanzamos al siguiente índice
 
-      if (this.currentIndex === this.images.length) {
+      if (this.currentIndex === this.images.length) {  // cuando llega al final de la primera tanda de imágenes, termina y se reinicia sin animación 
         setTimeout(() => {
           this.transition = false;   
           this.currentIndex = 0;     
         }, 700); 
       } else {
-        this.transition = true;  
+        this.transition = true;  // habilitamos la animación para los cambios normales
       }
-    }, 3000);
+    }, 3000); // cambia de imagen cada 3 segundos
   }
 
+  // calculamos cuánto desplazar el carrusel en X
   get translateX() {
     return `translateX(-${this.currentIndex * 65}%)`;
   }
 }
+
+
 

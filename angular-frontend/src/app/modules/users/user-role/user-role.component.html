@@ -1,1 +1,148 @@
-<p>user-role works!</p>
+<header class="relative">
+    <img src="/assets/img/header.jpg" class="w-full h-auto"/>
+    <div class="absolute inset-0 bg-white bg-opacity-30"></div>
+    <h1 class="absolute inset-0 flex items-center justify-center font-inria text-black uppercase text-5xl font-bold z-10" >
+        panel de usuario
+    </h1>
+</header>
+
+<main class="p-6">
+  <!-- SALUDO AL USUARIO -->
+   <h2 class="first-letter:text-3xl text-xl font-inria font-semibold mt-4 mb-6 pl-8">
+    Bienvenido/a, {{ user.name }}
+   </h2>
+
+   <div class="flex flex-col md:flex-row md:space-x-6 space-y-6 md:space-y-0 justify-center items-star">
+    <!-- CAJA IZQUIERDA: datos del usuario -->
+     <section class="w-full md:w-1/3 bg-[#fdfaf5] shadow p-4 flex flex-col min-h-[22rem] h-full">
+      <div class="bg-white p-4 shadow flex flex-col h-full">
+  <h3 class="bg-[#004234] font-inria text-xl text-white font-bold uppercase mb-4 px-6 py-2">
+    Tus datos
+  </h3>
+
+  <div class="grid grid-cols-2 gap-y-2 px-6 font-inriaSans">
+    <span class="font-inria font-semibold">Nombre:</span>
+    <span class="text-right">{{ user.name }}</span>
+
+    <span class="font-inria font-semibold">Email:</span>
+    <span class="text-right text-sm break-words">{{ user.email }}</span>
+
+    <span class="font-inria font-semibold">Contraseña:</span>
+    <div class="flex items-center justify-end space-x-2">
+      <span>{{ user.password }}</span>
+      <button class="text-sm text-blue-500">
+        <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+  <path stroke="currentColor" stroke-width="2" d="M21 12c0 1.2-4.03 6-9 6s-9-4.8-9-6c0-1.2 4.03-6 9-6s9 4.8 9 6Z"/>
+  <path stroke="currentColor" stroke-width="2" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/>
+</svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-6 flex space-x-3 justify-center">
+    <button class="bg-[#004234] hover:bg-[#3b7e6e] active:scale-95 transition-transform duration-100 font-inriaSans text-white px-4 py-2 rounded">
+      Modificar contraseña
+    </button>
+    <button class="bg-[#BED1CD] hover:bg-[#85ada5] active:scale-95 transition-transform duration-100 font-inriaSans text-black px-4 py-2 rounded">
+      Eliminar cuenta
+    </button>
+  </div>
+  </div>
+</section>
+
+     <!-- CAJA CENTRAL: Reservas y mensajes -->
+      <section class="w-full md:w-1/3 bg-[#fdfaf5] p-4 shadow flex flex-col min-h-[22rem] h-full">
+        <!-- Reservas -->
+         <div class="bg-white p-4 shadow">
+          <h3 class="bg-[#004234] font-inria text-xl text-white font-bold uppercase mb-4 px-6 py-2">Tus reservas</h3>
+
+           <!-- Próximas reservas -->
+<button
+  (click)="toggle('upcoming')"
+  class="w-full font-inria text-left font-semibold py-2 border-b flex justify-between items-center"
+>
+  <span class="font-inria">Próximas reservas</span>
+  <span class="text-medium">{{ showUpcoming ? '&#9664;' : '&#9660;' }}</span>
+</button>
+
+<ul *ngIf="showUpcoming" class="pl-4 mb-4 space-y-2">
+  <li
+    *ngFor="let r of reservationsUpcoming"
+    class="flex items-start space-x-2 py-1 border-b last:border-none"
+  >
+    <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+      <path d="M11.083 5.104c.35-.8 1.485-.8 1.834 0l1.752 4.022a1 1 0 0 0 .84.597l4.463.342c.9.069 1.255 1.2.556 1.771l-3.33 2.723a1 1 0 0 0-.337 1.016l1.03 4.119c.214.858-.71 1.552-1.474 1.106l-3.913-2.281a1 1 0 0 0-1.008 0L7.583 20.8c-.764.446-1.688-.248-1.474-1.106l1.03-4.119A1 1 0 0 0 6.8 14.56l-3.33-2.723c-.698-.571-.342-1.702.557-1.771l4.462-.342a1 1 0 0 0 .84-.597l1.753-4.022Z"/>
+    </svg>
+
+    <div>
+      <div class="font-inriaSans">{{ r.date | date: 'dd/MM/yyyy HH:mm' }}</div>
+      <div
+        *ngIf="r.cancelBy"
+        class="font-inriaSans text-sm text-gray-500 mt-1"
+      >
+        (Cancelar o modificar antes de {{ r.cancelBy | date:"dd 'de' MMM" }})
+      </div>
+    </div>
+  </li>
+</ul>
+
+<!-- Historial de reservas -->
+<button
+  (click)="toggle('past')"
+  class="w-full font-inria text-left font-semibold py-2 border-b flex justify-between items-center"
+>
+  <span class="font-inria">Ya has visitado nuestro restaurante antes</span>
+  <span class="text-medium">{{ showPast ? '&#9664;' : '&#9660;' }}</span>
+</button>
+
+<ul *ngIf="showPast" class="pl-4 space-y-2">
+  <li *ngFor="let r of reservationsPast"
+    class="flex items-start space-x-2 py-1 border-b last:border-none">
+
+    <svg class="w-6 h-6 text-gray-800" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M13.849 4.22c-.684-1.626-3.014-1.626-3.698 0L8.397 8.387l-4.552.361c-1.775.14-2.495 2.331-1.142 3.477l3.468 2.937-1.06 4.392c-.413 1.713 1.472 3.067 2.992 2.149L12 19.35l3.897 2.354c1.52.918 3.405-.436 2.992-2.15l-1.06-4.39 3.468-2.938c1.353-1.146.633-3.336-1.142-3.477l-4.552-.36-1.754-4.17Z"/>
+    </svg>
+
+    <div class="font-inriaSans">{{ r.date | date: 'dd/MM/yyyy' }}</div>
+  </li>
+</ul>
+
+         </div>
+         </section>
+
+         <!-- CAJA DERECHA: Mensajes -->
+<section class="w-full md:w-1/3 bg-[#fdfaf5] p-4 shadow flex flex-col min-h-[22rem] h-full">
+  <div class="bg-white p-4 shadow flex flex-col h-full">
+  <h3 class="bg-[#004234] font-inria text-xl text-white font-bold uppercase mb-4 px-6 py-2">
+    Tus mensajes
+  </h3>
+
+  <div class="flex-1 overflow-y-auto mb-4 space-y-2">
+    <div *ngFor="let msg of messages"
+      [ngClass]="{
+        'justify-end': msg.from === 'user',
+        'justify-start': msg.from === 'admin'
+      }"
+      class="flex"
+    >
+      <div
+  class="p-2 rounded font-inriaSans text-medium break-words w-fit max-w-[70%]"
+  [ngClass]="{
+    'bg-[#BED1CD] text-black border-2 border-green-800 self-end': msg.from === 'user',
+    'bg-gray-100 text-black border-2 border-gray-200 self-start': msg.from === 'admin'
+  }">
+  {{ msg.text }}
+</div>
+    </div>
+  </div>
+
+  <div class="flex">
+    <input [(ngModel)]="newMessage" class="flex-1 border rounded-l px-3 py-2 focus:outline-none" placeholder="Escribe un mensaje..." />
+    <button (click)="sendMessage()" class="bg-green-500 hover:bg-green-600 active:bg-green-600 text-white px-4 rounded-r">
+      ➤
+    </button>
+  </div>
+  </div>
+</section>
+   </div>
+</main>

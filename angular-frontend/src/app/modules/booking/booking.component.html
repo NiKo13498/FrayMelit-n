@@ -1,1 +1,135 @@
-<p>booking works!</p>
+<link href="https://fonts.googleapis.com/css2?family=Inria+Sans&family=Inria+Serif&display=swap" rel="stylesheet">
+
+<style>
+  .font-inria {
+    font-family: 'Inria Serif', serif;
+  }
+
+  .font-inria-sans {
+    font-family: 'Inria Sans', sans-serif;
+  }
+</style>
+
+<div class="relative flex justify-center px-4 py-40 pt-60 bg-[#FFFFFF] max-w-full">
+
+  <div 
+    class="absolute inset-0 bg-cover bg-center opacity-50 pointer-events-none" 
+    style="background-image: url('assets/img/booking.jpg');">
+  </div>
+
+  <div class="relative bg-white shadow-lg rounded-lg p-6 w-full max-w-md text-center z-20">
+    <h2 class="text-2xl font-inria font-semibold mb-6">¿Quieres reservar una mesa?</h2>
+<form class="space-y-4" action="/data-field">
+<!-- Personas -->
+<div class="relative">
+  <img src="assets/img/persona.png" alt="Icono persona"
+       class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none" />
+  <select name="personas" required
+    class="w-full border font-inria-sans border-gray-300 rounded px-10 py-2 bg-white text-gray-400 focus:text-black">
+    <option value="" disabled selected>Selecciona número de personas</option>
+    <option value="2">2 personas</option>
+    <option value="3">3 personas</option>
+    <option value="4">4 personas</option>
+    <option value="5">5 personas</option>
+  </select>
+</div>
+
+<!-- Fecha -->
+<div class="relative">
+  <img src="assets/img/calendario.png" alt="Icono calendario"
+       class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none" />
+  <input type="text" name="fecha" placeholder="Fecha"
+         onfocus="this.type='date'" onblur="if(!this.value) this.type='text'"
+         class="w-full border font-inria-sans border-gray-300 rounded px-10 py-2" required />
+</div>
+
+<!-- Hora -->
+<div class="relative">
+  <img src="assets/img/reloj.png" alt="Icono reloj"
+       class="absolute left-3 top-1/2 transform -translate-y-1/2 w-5 h-5 pointer-events-none" />
+  <input type="text" name="hora" placeholder="Hora"
+         onfocus="this.type='time'" onblur="if(!this.value) this.type='text'"
+         class="w-full border font-inria-sans border-gray-300 rounded px-10 py-2" required />
+</div>
+
+
+<button 
+  class="w-full font-inria-sans text-lg bg-[#004234] hover:bg-[#3b7e6e] text-white px-4 py-2 rounded">
+  Reservar tu mesa
+</button>
+
+</form>
+
+
+  </div>
+</div>
+
+
+<div class="flex flex-col lg:flex-row gap-28 px-4 py-12 max-w-7xl mx-auto">
+
+  <div class="flex-1 space-y-6">
+    <div>
+      <h3 class="text-lg font-semibold text-[#012312]">¿Puedo celebrar un evento o reservar una zona privada en el restaurante?</h3>
+      <p class="text-gray-700 text-base font-inria-sans">Por supuesto, ofrecemos opciones para celebraciones privadas, eventos corporativos o reuniones especiales.</p>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-[#012312]">¿Aceptan reservas para cenas de empresa o grandes grupos?</h3>
+      <p class="text-gray-700 text-base font-inria-sans">Sí, en Fray Melitón disponemos de espacios para grupos grandes y reservas empresariales. Nos encargamos de todo, desde el menú hasta la decoración.</p>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-[#012312]">¿Alguien de los asistentes tiene alergias o intolerancias, sería un problema?</h3>
+      <p class="text-gray-700 text-base font-inria-sans">Ningún problema, en Fray Melitón nuestra prioridad es la salud y el bienestar. Podemos adaptar nuestros platos al máximo según necesidad.</p>
+    </div>
+    <div>
+      <h3 class="text-lg font-semibold text-[#012312]">¿Cómo puedo gestionar la reserva de mi evento?</h3>
+      <p class="text-gray-700 text-base font-inria-sans">Muy fácil, rellena el formulario de contacto y nos pondremos en contacto contigo para darte una cita inolvidable.</p>
+    </div>
+  </div>
+
+<div class="flex-1 bg-white shadow-md rounded-lg p-6">
+  <h3 class="text-2xl font-normal mb-6 font-inria">¡Ponte en contacto con nosotros!</h3>
+  <form
+    class="space-y-2"
+    (submit)="enviarFormulario(nombre.value, apellidos.value, telefono.value, email.value, mensaje.value); $event.preventDefault()"
+  >
+    <input
+      #nombre
+      type="text"
+      placeholder="Nombre"
+      class="w-full border border-gray-300 rounded px-4 py-2 font-inria-sans"
+      required
+    />
+    <input
+      #apellidos
+      type="text"
+      placeholder="Apellidos"
+      class="w-full border border-gray-300 rounded px-4 py-2 font-inria-sans"
+      required
+    />
+    <input
+      #telefono
+      type="tel"
+      placeholder="Teléfono"
+      class="w-full border border-gray-300 rounded px-4 py-2 font-inria-sans"
+      required
+    />
+    <input
+      #email
+      type="email"
+      placeholder="Email"
+      class="w-full border border-gray-300 rounded px-4 py-2 font-inria-sans"
+      required
+    />
+    <textarea
+      #mensaje
+      placeholder="¿En qué podemos ayudarte?"
+      class="w-full border border-gray-300 rounded px-4 py-2 pb-10 font-inria-sans"
+      required
+    ></textarea>
+    <button
+      type="submit"
+      class="w-full bg-[#004234] hover:bg-[#3b7e6e] text-white px-4 py-2 rounded font-inria-sans text-lg">Enviar</button>
+  </form>
+</div>
+
+</div>

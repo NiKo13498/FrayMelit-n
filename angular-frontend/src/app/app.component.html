@@ -1,5 +1,14 @@
+<!--  PARA REVISAR
+  <ng-container *ngIf="!isAdminRoute()"> Solo muestra el navbar si NO estamos en una ruta de administración (/admin) -->
+   <!-- Componente de la barra de navegación superior 
+</ng-container>
+-->
+
+
 <app-navbar></app-navbar>
-
-<router-outlet></router-outlet>
-
+<router-outlet></router-outlet> <!-- Aquí se inyectan los componentes según la ruta actual (por ejemplo, LandingComponent o AdminRoleComponent) -->
 <app-footer></app-footer>
+
+
+
+

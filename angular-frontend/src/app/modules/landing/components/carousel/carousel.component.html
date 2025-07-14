@@ -1,9 +1,12 @@
+<!--contenedor del carrusel-->
 <div class="overflow-hidden w-full mt-20 mb-0">
+<!--contenedor de imágenes-->
   <div class="flex gap-x-4"
        [style.transition]="transition ? 'transform 0.7s ease-in-out' : 'none'"
        [style.transform]="translateX">
+<!-- recorremos todas las imágenes en loop infinito -->       
     <div *ngFor="let img of imagesLoop" class="min-w-[40%]">
-      <img [src]="img" alt="slide image" class="w-full h-[32rem] object-cover shadow-lg" />
+      <img [src]="img" alt="slide image" class="w-full h-[32rem] object-cover shadow-lg rounded-md" />
     </div>
   </div>
 </div>
