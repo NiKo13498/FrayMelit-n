@@ -1,12 +1,11 @@
 <div class="flex flex-col md:flex-row h-screen"> <!-- Layout adaptable con columnas en móvil y filas en escritorio -->
 
 <!-- Botón hamburguesa visible solo en móviles -->
-<button class="md:hidden bg-[#8EAD83] font-inriaSans text-white p-2 m-2 rounded self-start flex items-center"
+<button class="md:hidden bg-[#8EAD83] font-inriaSans text-black p-2 m-2 rounded self-start flex items-center"
         (click)="isMenuOpen = !isMenuOpen"> <!-- ← Abre/cierra el menú en móvil -->
   <img src="assets/img/icons/iconserve.svg" class="w-6 h-6 mr-2" alt="menu icon" />
   Menú
 </button>
-
 
   <!-- Menú lateral -->
 <aside
@@ -97,7 +96,13 @@
 
 
   <!-- Área principal de contenido -->
+
   <main class="flex-1 p-8 bg-gray-100 overflow-y-auto"> <!-- Contenido principal que ocupa el espacio restante -->
+<div class="md:mb-10 mb-20">
+<button routerLink="/landing" class="bg-[#8EAD83] text-black text-sm px-2 py-1 rounded-md hover:scale-90 transition-transform float-right">
+  Volver al restaurante
+</button>
+</div>
 
     <h1 class="font-inria text-3xl font-bold mb-4 text-center"> {{ selectedSection | titlecase }} </h1> <!-- Título de la sección actual, con mayúscula inicial -->
 
@@ -109,18 +114,18 @@
 
         <table class="min-w-full bg-white rounded shadow"> <!-- Tabla clásica -->
           <thead>
-            <tr class="bg-[#054f37] text-left font-inriaSans text-white">
+            <tr class="bg-[#054f37] text-center font-inriaSans text-white">
               <th class="p-2">Fecha</th>
               <th class="p-2">Hora</th>
               <th class="p-2">Comensales</th>
               <th class="p-2">Mesa</th>
               <th class="p-2">Nombre</th>
               <th class="p-2">Teléfono</th>
-              <th class="p-2 w-32"></th>
+              <th class="p-2 w-32">Acciones</th>
             </tr> 
           </thead>
           <tbody>
-            <tr *ngFor="let reserva of reservas" class="border-t hover:bg-gray-100 font-inriaSans">
+            <tr *ngFor="let reserva of reservas" class="text-center border-t hover:bg-gray-100 font-inriaSans">
               <td class="p-2">{{ reserva.fecha }}</td>
               <td class="p-2">{{ reserva.hora }}</td>
               <td class="p-2">{{ reserva.comensales }}</td>
@@ -146,7 +151,6 @@
       <!-- VISTA MÓVIL: Tarjetas por reserva -->
       <div *ngIf="selectedSection === 'reservas'" class="space-y-4 md:hidden"> <!-- ← Solo visible en móvil -->
 
-            <span class="font-inriaSans  font-semibold">Fecha:</span>
         <div *ngFor="let reserva of reservas" class="bg-white rounded shadow p-4 font-inriaSans text-sm">
           <div class="flex justify-between">
             <span class="font-semibold">Fecha:</span>
@@ -369,7 +373,7 @@
             <input [(ngModel)]="nuevoMensaje"
                   type="text"
                   placeholder="Responder..."
-                  class="flex-1 p-2 border rounded text-sm" />
+                  class="flex-1 p-2 border rounded text-sm w-1/2" />
             <button (click)="enviarMensaje()"
                     class="bg-green-500 text-white px-3 py-2 rounded ">➤</button>
           </div>
