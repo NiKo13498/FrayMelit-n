@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms'; // ← Para usar [(ngModel)]
   standalone: true, // Indica que este componente es independiente (no necesita NgModule)
   imports: [CommonModule, TitleCasePipe, FormsModule], // Módulos que este componente puede usar en su HTML
   templateUrl: './admin-role.component.html', // Ruta del archivo de plantilla HTML asociado
-  styleUrls: ['./admin-role.component.css'] // Ruta del archivo de estilos CSS asociado
+  styleUrls: [] // Ruta del archivo de estilos CSS asociado
 })
 export class AdminRoleComponent {
   selectedSection: string = 'reservas'; // Variable que indica qué sección está activa en el panel (por defecto: 'reservas')

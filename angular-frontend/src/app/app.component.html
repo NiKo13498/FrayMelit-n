@@ -1,5 +1,5 @@
-<app-navbar></app-navbar>
+<app-navbar *ngIf="!isAdminRoute()"></app-navbar>
 <router-outlet></router-outlet> <!-- Aquí se inyectan los componentes según la ruta actual (por ejemplo, LandingComponent o AdminRoleComponent) -->
-<app-footer></app-footer>
+<app-footer *ngIf="!isAdminRoute()"></app-footer>
 
 
