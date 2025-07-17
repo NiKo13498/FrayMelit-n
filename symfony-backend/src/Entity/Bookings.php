@@ -6,6 +6,8 @@ use App\Repository\BookingsRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use App\Enum\BookingStatus;
+use App\Entity\Tables;
+use App\Entity\Users;
 
 #[ORM\Entity(repositoryClass: BookingsRepository::class)]
 class Bookings
@@ -28,10 +30,10 @@ class Bookings
     private ?string $comments = null;
 
     #[ORM\ManyToOne(inversedBy: 'user_bookings')]
-    private ?users $id_user = null;
+    private ?Users $id_user = null;
 
     #[ORM\OneToOne(inversedBy: 'bookings_table', cascade: ['persist', 'remove'])]
-    private ?tables $bookings_tables = null;
+    private ?Tables $bookings_tables = null;
 
     public function getId(): ?int
     {

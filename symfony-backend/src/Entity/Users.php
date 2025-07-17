@@ -8,9 +8,11 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use App\Enum\UserRole;
+use Symfony\Component\Security\Core\User\UserInterface;
+use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
 #[ORM\Entity(repositoryClass: UsersRepository::class)]
-class Users
+class Users implements UserInterface, PasswordAuthenticatedUserInterface
 {
     #[ORM\Id]
     #[ORM\GeneratedValue]
@@ -100,19 +102,19 @@ class Users
         return $this;
     }
 
-    public function getPhonenumber(): ?string
+    public function getPhoneNumber(): ?string
     {
         return $this->phone_number;
     }
 
-    public function setPhonenumber(string $phone_number): static
+    public function setPhoneNumber(string $phone_number): static
     {
         $this->phone_number = $phone_number;
 
         return $this;
     }
 
-        public function getRolesEnum(): ?UserRole
+    public function getRolesEnum(): ?UserRole
     {
         return $this->roles;
     }
@@ -132,6 +134,7 @@ class Users
             default => [],
         };
     }
+
 
     /**
      * @return Collection<int, Bookings>
@@ -162,4 +165,14 @@ class Users
 
         return $this;
     }
+
+    public function getUserIdentifier(): string
+   {
+       return (string) $this->mail;
+   }
+
+   public function eraseCredentials(): void
+   {
+       
+   }
 }
