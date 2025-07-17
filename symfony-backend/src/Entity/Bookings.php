@@ -5,6 +5,7 @@ namespace App\Entity;
 use App\Repository\BookingsRepository;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Enum\BookingStatus;
 
 #[ORM\Entity(repositoryClass: BookingsRepository::class)]
 class Bookings
@@ -20,8 +21,8 @@ class Bookings
     #[ORM\Column]
     private ?int $num_people = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $booking_status = null;
+    #[ORM\Column(enumType: BookingStatus::class)]
+    private ?BookingStatus $booking_status = null;
 
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $comments = null;
@@ -61,12 +62,12 @@ class Bookings
         return $this;
     }
 
-    public function getBookingStatus(): ?string
+    public function getBookingStatus(): ?BookingStatus
     {
         return $this->booking_status;
     }
 
-    public function setBookingStatus(string $booking_status): static
+    public function setBookingStatus(BookingStatus $booking_status): static
     {
         $this->booking_status = $booking_status;
 

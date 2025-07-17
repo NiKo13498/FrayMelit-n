@@ -7,6 +7,7 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use App\Enum\UserRole;
 
 #[ORM\Entity(repositoryClass: UsersRepository::class)]
 class Users
@@ -31,8 +32,8 @@ class Users
     #[ORM\Column(type: Types::DATETIME_MUTABLE)]
     private ?\DateTimeInterface $register_date = null;
 
-    #[ORM\Column(length: 255)]
-    private ?string $class = null;
+    #[ORM\Column(enumType: UserRole::class)]
+    private ?UserRole $roles = null;
 
     /**
      * @var Collection<int, Bookings>
@@ -43,6 +44,7 @@ class Users
     public function __construct()
     {
         $this->user_bookings = new ArrayCollection();
+        $this->roles = UserRole::USER;
     }
 
     public function getId(): ?int
@@ -110,16 +112,25 @@ class Users
         return $this;
     }
 
-        public function getClass(): ?string
+        public function getRolesEnum(): ?UserRole
     {
-        return $this->class;
+        return $this->roles;
     }
 
-    public function setClass(string $class): static
+    public function setRolesEnum(UserRole $roles): static
     {
-        $this->class = $class;
-
+        $this->roles = $roles;
         return $this;
+    }
+
+    public function getRoles(): array
+    {
+        return match ($this->roles) {
+            UserRole::ADMIN => ['ROLE_ADMIN'],
+            UserRole::USER => ['ROLE_USER'],
+            UserRole::GUEST => ['ROLE_GUEST'],
+            default => [],
+        };
     }
 
     /**
