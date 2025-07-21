@@ -21,7 +21,6 @@ final class AuthController extends AbstractController
     ): JsonResponse {
         $data = json_decode($request->getContent(), true);
 
-        // Validar campos requeridos
         if (!isset($data['name'], $data['mail'], $data['phone_number'], $data['password'])) {
             return $this->json(['error' => 'Faltan campos obligatorios'], 400);
         }
@@ -30,12 +29,17 @@ final class AuthController extends AbstractController
         $user->setName($data['name']);
         $user->setMail($data['mail']);
         $user->setPhoneNumber($data['phone_number']);
-        $user->setRegisterDate(new \DateTime()); // Se asigna la fecha actual
+        $user->setRegisterDate(new \DateTime());
 
         $hashedPassword = $passwordHasher->hashPassword($user, $data['password']);
         $user->setPassword($hashedPassword);
 
-        $user->setRolesEnum(UserRole::USER); // Rol por defecto
+        // Decidir el rol 
+        if ($data['mail'] === 'admin@fraymeliton.com') {
+            $user->setRolesEnum(UserRole::ADMIN);
+        } else {
+            $user->setRolesEnum(UserRole::USER);
+        }
 
         $em->persist($user);
         $em->flush();
