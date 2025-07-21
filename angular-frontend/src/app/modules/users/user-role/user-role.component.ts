@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { AuthService } from '../../../services/auth.service'; // Ruta ajusta si cambia
 
 interface Reservation {
   date: Date;
@@ -20,35 +21,33 @@ interface Message {
   styleUrls: []
 })
 export class UserRoleComponent implements OnInit {
-  // Datos del usuario
+  // Usuario simulado (podrías traerlo de getUser())
   user = {
     name: 'Usuario',
     email: 'usuario@ejemplo.com',
     password: '*********',
   };
 
-  // Reservas
   reservationsUpcoming: Reservation[] = [
     { date: new Date(2025, 6, 5, 19, 0),  cancelBy: new Date(2025, 6, 1) },
     { date: new Date(2025, 7, 16, 21, 30), cancelBy: new Date(2025, 7, 11) },
   ];
+
   reservationsPast: Reservation[] = [
     { date: new Date(2024, 1, 2, 0, 0) },
     { date: new Date(2024, 6, 25, 0, 0) },
   ];
 
-  // Mensajes
   messages: Message[] = [
     { from: 'user',  text: 'Buenas tardes, quería saber si el menú es apto para celíacos.' },
     { from: 'admin', text: 'Buenas tardes, sí tenemos opciones sin gluten. ¿Te gustaría saber en qué platos?' },
   ];
 
-  // Control de UI
-  newMessage:   string  = '';
+  newMessage: string = '';
   showUpcoming: boolean = true;
-  showPast:     boolean = false;
+  showPast: boolean = false;
 
-  constructor() { }
+  constructor(private authService: AuthService) {}
 
   ngOnInit(): void {}
 
@@ -65,5 +64,9 @@ export class UserRoleComponent implements OnInit {
     if (!text) return;
     this.messages.push({ from: 'user', text });
     this.newMessage = '';
+  }
+
+  logout(): void {
+    this.authService.logout(); // ✅ Elimina el token y redirige al login
   }
 }

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-// import { AuthService } from '../../services/auth.service'; // AuthService
+import { AuthService } from '../../../services/auth.service';
 
 @Component({
   selector: 'app-login',
@@ -23,12 +23,12 @@ export class LoginComponent implements OnInit {
   constructor(
     private fb: FormBuilder,
     private router: Router,
-    // private authService: AuthService   // Futuro servicio de autenticacion
-  ) { }
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
     this.loginForm = this.fb.group({
-      email: ['', [Validators.required, Validators.email]], // Obligatorio y debe tener un formato de email válido
+      email: ['', [Validators.required, Validators.email]],
       password: ['', Validators.required]
     });
   }
@@ -39,36 +39,20 @@ export class LoginComponent implements OnInit {
     if (this.loginForm.valid) {
       this.isLoading = true;
 
-      // Obtenemos el email y la contraseña
       const { email, password } = this.loginForm.value;
 
-  
-
-      // --- Preparamos futura llamada al servicio de autenticación ---
-      // Llamamos a AuthService para enviar las credenciales
-      /*
-      this.authService.login(email, password).subscribe({
+      this.authService.login({mail: email, password }).subscribe({
         next: (response) => {
           this.isLoading = false;
-          this.router.navigate(['/dashboard']);
+          localStorage.setItem('token', response.token); // guarda el token JWT
+          this.router.navigate(['/user-role']); // redirige al dashboard (ajusta si tu ruta es otra)
         },
         error: (error) => {
           console.error('Error en el login:', error);
           this.isLoading = false;
-          this.errorMessage = 'Credenciales inválidas (email o contraseña incorrectos).';
+          this.errorMessage = error.error.message || 'Email o contraseña incorrectos.';
         }
       });
-      */
-
-      // --- testing ---
-      setTimeout(() => {
-        this.isLoading = false;
-        if (email === 'cliente@prueba.com' && password === 'password') { //credenciales de prueba
-          this.errorMessage = 'Correcto!';
-        } else {
-          this.errorMessage = 'Email o contraseña incorrectos.';
-        }
-      }, 1500);
 
     } else {
       this.loginForm.markAllAsTouched();
@@ -76,12 +60,10 @@ export class LoginComponent implements OnInit {
     }
   }
 
-  // Getter para email
   get email() {
     return this.loginForm.get('email');
   }
 
-  // Getter para password
   get password() {
     return this.loginForm.get('password');
   }
