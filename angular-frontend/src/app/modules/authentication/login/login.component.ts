@@ -9,7 +9,7 @@ import { AuthService } from '../../../services/auth.service';
   standalone: true,
   imports: [
     CommonModule,
-    ReactiveFormsModule, 
+    ReactiveFormsModule,
   ],
   templateUrl: './login.component.html',
   styleUrls: []
@@ -41,11 +41,30 @@ export class LoginComponent implements OnInit {
 
       const { email, password } = this.loginForm.value;
 
-      this.authService.login({mail: email, password }).subscribe({
+      this.authService.login({ mail: email, password }).subscribe({
         next: (response) => {
-          this.isLoading = false;
-          localStorage.setItem('token', response.token); // guarda el token JWT
-          this.router.navigate(['/user-role']); // redirige al dashboard (ajusta si tu ruta es otra)
+          localStorage.setItem('token', response.token); // Guarda el token
+
+          // Obtener información del usuario autenticado
+          this.authService.getUser().subscribe({
+            next: (user) => {
+              const roles = user.roles;
+
+              if (roles.includes('ROLE_ADMIN')) {
+                this.router.navigate(['/admin']); // Redirigir a panel admin
+              } else if (roles.includes('ROLE_USER')) {
+                this.router.navigate(['/user-role']); // Redirigir a panel usuario
+              } else {
+                this.router.navigate(['/']); // Fallback (guest u otro)
+              }
+
+              this.isLoading = false;
+            },
+            error: () => {
+              this.isLoading = false;
+              this.errorMessage = 'No se pudo obtener la información del usuario.';
+            }
+          });
         },
         error: (error) => {
           console.error('Error en el login:', error);
@@ -68,3 +87,4 @@ export class LoginComponent implements OnInit {
     return this.loginForm.get('password');
   }
 }
+

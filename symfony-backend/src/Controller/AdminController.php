@@ -9,7 +9,7 @@ use Symfony\Component\Security\Http\Attribute\IsGranted;
 
 final class AdminController extends AbstractController
 {
-    #[Route('/api/admin-panel', name: 'api_admin_panel', methods: ['GET'])]
+    #[Route('/api/admin', name: 'api_admin_panel', methods: ['GET'])]
     #[IsGranted('ROLE_ADMIN')]
     public function adminPanel(): JsonResponse
     {

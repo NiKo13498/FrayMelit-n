@@ -33,20 +33,21 @@ security:
       stateless: true
       jwt: ~
 
-access_control:
-  # Rutas públicas
-  - { path: ^/api/login, roles: PUBLIC_ACCESS }
-  - { path: ^/api/register, roles: PUBLIC_ACCESS }
+  access_control:
+    # Rutas públicas
+    - { path: ^/api/login, roles: PUBLIC_ACCESS }
+    - { path: ^/api/register, roles: PUBLIC_ACCESS }
 
-  # Ruta solo para admins
-  - { path: ^/api/admin, roles: ROLE_ADMIN }
+    # Ruta solo para admins
+    - { path: ^/api/admin, roles: ROLE_ADMIN }
 
-  # Ruta para usuarios registrados (no guests)
-  - { path: ^/api/user-role, roles: ROLE_USER }
+    # Ruta para usuarios registrados (no guests)
+    - { path: ^/api/user-role, roles: ROLE_USER }
 
-  # Rutas accesibles por cualquier usuario autenticado (guest o user)
-  - { path: ^/api/booking, roles: IS_AUTHENTICATED_FULLY }
+    # Rutas accesibles por cualquier usuario autenticado (guest o user)
+    - { path: ^/api/booking, roles: IS_AUTHENTICATED_FULLY }
 
-  # Cualquier otra ruta protegida requiere autenticación
-  - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
+    # Cualquier otra ruta protegida requiere autenticación
+    - { path: ^/api, roles: IS_AUTHENTICATED_FULLY }
+
 
