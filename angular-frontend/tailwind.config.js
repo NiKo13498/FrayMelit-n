@@ -11,9 +11,12 @@ module.exports = {
         accent: '#F59E0B',     // Amarillo acento
       },
       fontFamily: {
-        sans: ['Poppins', 'sans-serif'], // Fuente predeterminada
+        sans: ['Poppins', 'sans-serif', ''],
+        inria: ['"Inria Serif"', 'serif'], // Fuente predeterminada
+        inriaSans: ['"Inria Sans"', 'sans'],
       },
     },
   },
   plugins: [],
 }
+
