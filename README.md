@@ -1,3 +1,16 @@
+## Contexto del proyecto
+Proyecto en equipo desarrollado durante las prácticas profesionales.
+
+El proyecto consiste en el desarrollo completo de la página web de un conocido restaurante de Sevilla, **Fray Melinton**.  
+Se diseñó y desarrolló desde cero tanto la parte visual como la lógica de la aplicación.
+
+### Funcionalidades principales
+- Gestión de reservas
+- Gestión de usuarios (registro y login)
+- Visualización del menú de platos
+- Blog de novedades
+
+
 
 # 📚 Despliegue de una Aplicación Symfony y Angular con Docker Compose
 Este proyecto utiliza Docker y Docker Compose para desplegar una aplicación que incluye un backend Symfony, un frontend Angular y una base de datos PostgreSQL de manera rápida y sencilla.
@@ -94,3 +107,4 @@ sudo chmod 775 -R (contenedor_de_Symfony_o_Angular_frontend)
 Ej:
 sudo chmod 775 -R angular-frontend
 ```
+
